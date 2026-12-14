@@ -1380,7 +1380,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   tr.drow .detail .wine-comment .wc-text{color:var(--notes-ink)}
   tr.drow .detail .wc-form{border-top-color:var(--notes-line)}
   tr.drow .detail .wc-form-label{color:var(--notes-accent)}
-  tr.drow .detail .wc-form textarea,tr.drow .detail .wc-edit textarea{background:var(--notes-soft);color:var(--notes-ink);border-color:var(--notes-line)}
+  tr.drow .detail .wc-form textarea,tr.drow .detail .wc-edit textarea,tr.drow .detail .wc-form .wc-name{background:var(--notes-soft);color:var(--notes-ink);border-color:var(--notes-line)}
   tr.drow .detail .wc-confirm{color:var(--notes-danger)}
   tr.drow .detail .comments-signin-note{color:var(--notes-muted)}
   tr.drow .detail .btn-ghost-small{background:var(--notes-soft);color:var(--notes-ink);border-color:var(--notes-line)}
@@ -2065,6 +2065,9 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   .wc-form textarea{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1.5px solid var(--line);
     border-radius:10px;background:var(--panel);color:var(--ink);resize:vertical;box-sizing:border-box}
   .wc-form textarea:focus{outline:2px solid var(--plum2);outline-offset:1px;border-color:var(--plum2)}
+  /* .177: the Name field above the comment box — same saved
+     device name the game boards use, editable per comment */
+  .wc-form .wc-name{width:100%;box-sizing:border-box;margin-bottom:8px}
   .wc-form .btn-save-small[disabled]{opacity:.45;cursor:not-allowed}
   .wine-comment{border-top:1px solid var(--line);padding:9px 0;line-height:1.45}
   .wine-comment:first-child{border-top:none}
@@ -5656,7 +5659,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.176</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.177</span></p>
     <!-- .116: app-only "Check for updates" button beside
          the version line (the Lock rotation row pattern):
          gvEnsureUpdateCheck shows it only when the app's
@@ -5675,7 +5678,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.176</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.177</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -6856,7 +6859,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.176</span>
+      <span class="manual-pill accent">Version 2026.11.04.177</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -7061,8 +7064,9 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <h3>Posting, editing, deleting</h3>
         <ul>
           <li>Open the thread and write your comment. Comments show <strong>newest first</strong>.</li>
+          <li>The form has a <strong>Name</strong> field above the comment box (from Version 2026.11.04.177). It starts filled in with the name saved on this device &mdash; the same name the game boards use &mdash; and you can change it for that comment; posting saves it back as this device&rsquo;s name. A comment can&rsquo;t be posted with the Name field empty.</li>
           <li>Your own comments have <span class="manual-ui">Edit</span> and <span class="manual-ui">Delete</span> — you can fix a typo or remove a comment entirely. You can&rsquo;t edit or delete anyone else&rsquo;s.</li>
-          <li>Your name on a comment is your display name if you&rsquo;ve set one (§11).</li>
+          <li>Your name on a comment is the name in the Name field when you post &mdash; it starts as the name saved on this device, or your display name if you&rsquo;ve set one (§11).</li>
           <li>Comment counts load quietly in the background after the list appears, refresh on the app&rsquo;s regular 30-second check, and update straight away when a comment on that wine is posted or deleted.</li>
         </ul>
         <div class="manual-callout tip"><strong>Comment or note?</strong>Notes are the shared facts about the wine (tasting notes, vegan source, and so on). Comments are conversation. If it&rsquo;s a fact the next person needs, it belongs in the notes via Edit (§8); if it&rsquo;s an opinion or a heads-up, it&rsquo;s a comment.</div>
@@ -7205,6 +7209,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       <div class="manual-sec-body">
         <p>Found something missing, wrong, or worth adding? Send a suggestion instead of just mentioning it in passing — suggestions are tracked, so they don&rsquo;t get lost.</p>
         <ul>
+          <li>The form starts with a <strong>Name</strong> field (from Version 2026.11.04.177), filled in with the name saved on this device &mdash; type a different name to send under that instead; sending saves the name back to this device. A suggestion can&rsquo;t be sent with the Name field empty.</li>
           <li>Write and submit your suggestion — you&rsquo;ll get a <strong>thank-you</strong> confirming it landed.</li>
           <li><strong>Your suggestions</strong> lists everything you&rsquo;ve sent. You can <span class="manual-ui">Edit</span> or <span class="manual-ui">Delete</span> your own suggestions.</li>
           <li>When an admin deals with one, they can mark it <strong>Acted upon</strong> and <strong>reply</strong> to it — the reply shows with your suggestion, so you can see what was done.</li>
@@ -7441,7 +7446,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.176</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.177</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -7829,8 +7834,12 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       <h2 id="suggestTitle">Suggestions</h2>
       <button type="button" class="editor-x" id="suggestClose" aria-label="Close suggestions">×</button>
     </div>
-    <p class="suggest-intro">Leave a comment or suggestion for the moderator. It&rsquo;s sent with the name saved on this device. Only you, the moderator and appointed admins can read your suggestions &mdash; yours are listed under the form, where you can edit or delete them, and see when one has been acted upon or replied to.</p>
+    <p class="suggest-intro">Leave a comment or suggestion for the moderator. It&rsquo;s sent under the name in the Name field &mdash; the field starts filled in with the name saved on this device, and sending saves the name you use back to this device. Only you, the moderator and appointed admins can read your suggestions &mdash; yours are listed under the form, where you can edit or delete them, and see when one has been acted upon or replied to.</p>
     <p class="suggest-thanks" id="suggestThanks" role="status" hidden></p>
+    <div class="efield wide">
+      <label for="suggestName">Your name</label>
+      <input id="suggestName" type="text" maxlength="60" autocomplete="name" placeholder="Name your suggestion is sent under" />
+    </div>
     <div class="efield wide">
       <label for="suggestText">Your comment or suggestion</label>
       <textarea id="suggestText" rows="5" maxlength="2000" placeholder="What would make this app better?"></textarea>
@@ -18387,6 +18396,15 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     flabel.className = 'wc-form-label';
     flabel.textContent = 'Add a comment';
     form.appendChild(flabel);
+    var nameInput = document.createElement('input');
+    nameInput.type = 'text';
+    nameInput.className = 'wc-name';
+    nameInput.maxLength = 60;
+    nameInput.autocomplete = 'name';
+    nameInput.placeholder = 'Your name';
+    nameInput.setAttribute('aria-label', 'Your name \u2014 your comment is posted under it');
+    nameInput.value = playerNameStored();
+    form.appendChild(nameInput);
     var ta = document.createElement('textarea');
     ta.className = 'wc-new';
     ta.rows = 3;
@@ -18431,6 +18449,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       thread: entry.querySelector('.wine-comments'),
       list: entry.querySelector('.wc-list'),
       ta: entry.querySelector('.wc-new'),
+      name: entry.querySelector('.wc-name'),
       err: entry.querySelector('.wc-err'),
       note: entry.querySelector('.comments-signin-note'),
       send: entry.querySelector('.wc-send')
@@ -18453,6 +18472,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     if(!els) return;
     els.thread.hidden = false;
     if(els.toggle) els.toggle.setAttribute('aria-expanded', 'true');
+    var savedName = playerNameStored() || (authUser ? authDisplayName() : '');
+    if(els.name && savedName) els.name.value = savedName;
     if(els.note) els.note.hidden = !!authUser;
     if(els.err) els.err.hidden = true;
     renderComments(row);
@@ -18694,6 +18715,15 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       showCommentErr(row, 'Still connecting to the shared list \u2014 hide this and press the comment icon again in a moment.');
       return;
     }
+    /* .177: the comment posts under the name in the Name
+       field — empty blocks posting, like the trivia save */
+    var cname = cleanDisplayName(els.name ? els.name.value : '');
+    if(!cname){
+      showCommentErr(row, 'Type your name first \u2014 your comment is posted under the name you enter.');
+      if(els.name) els.name.focus();
+      return;
+    }
+    playerNameRemember(cname);
     var text = els.ta ? els.ta.value.trim() : '';
     if(!text){
       showCommentErr(row, 'Write your comment first.');
@@ -18704,10 +18734,10 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     if(els.send) els.send.disabled = true;
     sb('product_comments', { method: 'POST', prefer: 'return=minimal', token: sbAuthToken(), noQueue: true, body: {
       product_id: pid, user_id: actorId(), user_email: authUser ? (authUser.email || null) : null,
-      user_name: actorName(), comment: text
+      user_name: cname, comment: text
     } }).catch(function(err){
       if(isNetworkError(err)){
-        outboxAdd({ kind: 'comment', body: { product_id: pid, user_id: actorId(), user_email: authUser ? (authUser.email || null) : null, user_name: actorName(), comment: text }, userId: actorId(), label: 'a comment' });
+        outboxAdd({ kind: 'comment', body: { product_id: pid, user_id: actorId(), user_email: authUser ? (authUser.email || null) : null, user_name: cname, comment: text }, userId: actorId(), label: 'a comment' });
         outboxNote();
         return 'queued';
       }
@@ -20538,6 +20568,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     var errEl = document.getElementById('suggestErr');
     if(errEl) errEl.hidden = true;
     hideSuggestThanks();
+    var sugNameEl = document.getElementById('suggestName');
+    if(sugNameEl) sugNameEl.value = playerNameStored() || (authUser ? authDisplayName() : '');
     suggestOverlay.hidden = false;
     document.body.style.overflow = 'hidden';
     renderMySuggestions();
@@ -20554,6 +20586,16 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     var sendBtn = document.getElementById('suggestSend');
     /* .175: no sign-in stands in front of this either — the
        suggestion posts under this device's name and id */
+    /* .177: the suggestion is sent under the name in the Name
+       field — empty blocks sending, like the trivia save */
+    var sugNameEl2 = document.getElementById('suggestName');
+    var name = cleanDisplayName(sugNameEl2 ? sugNameEl2.value : '');
+    if(!name){
+      showSuggestErr('Type your name first \u2014 your suggestion is sent under the name you enter.');
+      if(sugNameEl2) sugNameEl2.focus();
+      return;
+    }
+    playerNameRemember(name);
     var text = ta ? ta.value.trim() : '';
     if(!text){
       showSuggestErr('Write your comment or suggestion first.');
@@ -20565,11 +20607,11 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     hideSuggestThanks();
     if(sendBtn) sendBtn.disabled = true;
     sb('user_suggestions', { method: 'POST', prefer: 'return=minimal', token: sbAuthToken(), noQueue: true, body: {
-      user_id: actorId(), user_email: authUser ? (authUser.email || null) : null, user_name: actorName(),
+      user_id: actorId(), user_email: authUser ? (authUser.email || null) : null, user_name: name,
       suggestion: text
     } }).catch(function(err){
       if(isNetworkError(err)){
-        outboxAdd({ kind: 'suggestion', body: { user_id: actorId(), user_email: authUser ? (authUser.email || null) : null, user_name: actorName(), suggestion: text }, userId: actorId(), label: 'a suggestion' });
+        outboxAdd({ kind: 'suggestion', body: { user_id: actorId(), user_email: authUser ? (authUser.email || null) : null, user_name: name, suggestion: text }, userId: actorId(), label: 'a suggestion' });
         outboxNote();
         return 'queued';
       }

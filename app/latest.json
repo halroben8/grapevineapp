@@ -1,6 +1,6 @@
 {
-  "versionName": "2026.11.04.176",
-  "versionCode": 2026110576,
-  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.176/Grapevine-2026.11.04.176.apk",
-  "notes": "Settings no longer has an Account area — no account is needed to use Grapevine, and the one sign-in is still the Admin area, which only the app owner's Google account opens. The owner's display name is set under Your name in Settings, shown while signed in."
+  "versionName": "2026.11.04.177",
+  "versionCode": 2026110577,
+  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.177/Grapevine-2026.11.04.177.apk",
+  "notes": "Comments now carry a name you choose: the comment box on every wine and the Suggestions form start with a Name field, filled in with the name saved on your device (the same name the game boards use). Change it for that comment if you like — posting saves it back to your device, and a comment can't be sent until a name is in the field. No account or sign-in involved."
 }
