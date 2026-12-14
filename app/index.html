@@ -1969,8 +1969,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   /* .178: the Admin Impacts manager form and the Documents
      impacts list */
   .impact-input{width:100%;box-sizing:border-box;padding:10px 12px;font-size:15px;border:1.5px solid rgba(140,140,160,.5);border-radius:10px;background:transparent;color:inherit;margin:0 0 8px}
-  .impact-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .impact-dates label{font-size:13px;font-weight:600}
   .impact-status{margin:8px 0 0;font-size:14px}
   #docsImpactsList{display:grid;gap:10px}
   /* Suggestions box: the form a signed-in user fills in from
@@ -5666,7 +5664,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.178</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.179</span></p>
     <!-- .116: app-only "Check for updates" button beside
          the version line (the Lock rotation row pattern):
          gvEnsureUpdateCheck shows it only when the app's
@@ -5689,7 +5687,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div id="docsImpactsList"></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.178</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.179</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -6870,7 +6868,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.178</span>
+      <span class="manual-pill accent">Version 2026.11.04.179</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -7178,7 +7176,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <ul>
           <li>In Settings → Your name, enter a <strong>display name</strong> (up to 60 characters) and save. It can be changed any time.</li>
           <li>It&rsquo;s <strong>yours only</strong> — it never changes anyone else&rsquo;s name.</li>
-          <li>The display name is used <strong>everywhere the owner&rsquo;s name appears</strong>: change history, wine comments, suggestions and the Admin signed-in users list — including renaming older entries.</li>
+          <li>The display name is used <strong>everywhere the owner&rsquo;s name appears</strong>: change history, wine comments, suggestions — including renaming older entries.</li>
           <li>Clear it with <span class="manual-ui">Use my Google name instead</span> to go back to the Google profile name.</li>
         </ul>
         <h3>Appearance</h3>
@@ -7231,25 +7229,14 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </details>
 
     <!-- 13 -->
-    <details class="manual-sec" id="manual-admin" data-title="Admin — users, bans and change history">
+    <details class="manual-sec" id="manual-admin" data-title="Admin — change history, messages and impacts">
       <summary><span class="manual-sec-num">13</span><span class="manual-sec-title"><strong>Admin</strong><small>For appointed admins</small></span><span class="manual-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
       <div class="manual-sec-body">
-        <p>Admin lives behind a button at the <strong>very bottom of Settings</strong>. It is restricted to Michael (halroben8@gmail.com, the default admin) and users he appoints. If you can&rsquo;t see it, you&rsquo;re not an admin — that&rsquo;s expected for most users.</p>
-        <h3>The signed-in users list</h3>
-        <p>Admin works from one list: <strong>everyone who has logged in</strong> — tap <span class="manual-ui">Open Signed-in users</span> in the Admin area and it opens in its own window, so the Admin panel itself stays short however many people have signed in. There is no appointing or banning by typing an email address — everything is done with buttons on the person&rsquo;s row:</p>
-        <ul>
-          <li><span class="manual-ui">Make admin</span> — appoint that user as an admin. The button becomes <span class="manual-ui">Remove admin</span> once they are one.</li>
-          <li><span class="manual-ui">Ban</span> — block that account. The button becomes <span class="manual-ui">Unban</span>; bans are reversible from the same row.</li>
-        </ul>
+        <p>Admin lives behind a button at the <strong>very bottom of Settings</strong>. It is the one part of Grapevine that asks for a sign-in (&sect;11): the app owner&rsquo;s Google account, and only that account opens it. The panel is kept short &mdash; appointed admins, the suggestions queue, App Contact messages, CVQA, change history and impacts. (The signed-in users, banned users, access requests and name aliases sections and the order-recommendations and romance-tags switches were taken out of the panel in Version 2026.11.04.179. The lists and settings behind them stay in the shared list, unchanged &mdash; order recommendations stay off for everyone and romance tags stay hidden, exactly as they were.)</p>
+        <h3>Appointed admins</h3>
+        <p>The panel opens with the <strong>Appointed admins</strong> list. The app owner is on it by default and can&rsquo;t be removed; the owner can remove anyone else&rsquo;s appointment from their row.</p>
         <h3>Select CVQA</h3>
         <p>Some bottles are <strong>CVQA</strong> — competitor VQA — and not every store carries them. Tap <span class="manual-ui">Select CVQA</span> in Admin: it opens a checkbox list of every product, ticked bottles are CVQA. Ticked bottles are <strong>left out of Guess the Wine</strong>, so stores that don&rsquo;t carry them aren&rsquo;t at a disadvantage, and typing <span class="manual-ui">cvqa</span> in the main search finds them. The flag is shared for all stores. Tick or untick, then tap <span class="manual-ui">Save CVQA</span>.</p>
-        <h3>The safeguards</h3>
-        <ul>
-          <li>Only the <strong>app owner</strong> can make or remove admins.</li>
-          <li>The <strong>app owner</strong> can never be banned, and nobody can ban themselves.</li>
-          <li>Making/removing an admin and banning/unbanning are all <strong>logged</strong>.</li>
-          <li>The blocklist is kept as a record in the Admin area. Since Version 2026.11.04.175 the app uses no accounts to open or edit, so a block no longer stops anyone using the app.</li>
-        </ul>
         <h3>Change history</h3>
         <ul>
           <li>Every add and edit is recorded with <strong>who made it</strong> (display name if set), what changed, and when.</li>
@@ -7258,7 +7245,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <li><span class="manual-ui">Clear history</span>, at the bottom of that view, deletes <strong>every</strong> Change history entry for everyone. It always asks first — tap <span class="manual-ui">Clear history</span>, then confirm with <span class="manual-ui">Yes, clear history</span> (or <span class="manual-ui">Cancel</span> to back out); nothing is deleted on the first tap. After clearing, a confirmation message shows and the view is empty; changes made afterwards are recorded as usual. Clearing can&rsquo;t be undone.</li>
           <li>History is <strong>Admin-only</strong> — it isn&rsquo;t shown to regular users.</li>
           <li>Admin also carries the action log for admin actions, the suggestions queue (Section 12) for marking suggestions acted upon and replying, and the messages sent from Settings &rarr; Support &rarr; App Contact: the App Contact Messages button opens them in their own view (from Version 2026.11.04.152; they were listed in the panel itself in Version 2026.11.04.151), newest first, each with the sender&rsquo;s name, the email to reply to, their store and when it was sent. Each message there can be replied to &mdash; Reply starts from a standard template, a &ldquo;Response from Grapevine&rdquo; heading with the reply signed &ldquo;Michael, Grapevine&rdquo;, and opens in your email app addressed to the sender &mdash; or deleted, which asks for a confirming second tap first.</li>
-          <li><strong>Impacts</strong> (from Version 2026.11.04.178): the Admin area&rsquo;s <span class="manual-ui">Impacts</span> section is where the owner uploads the impact PDFs that Documents shows. Pick the PDF file, give it a title (leave the title blank and the file name is used) and set the period it covers — a start date and an end date. The upload shows its progress and its result on the spot. Every uploaded impact is listed in the section with its title, its period and its file name; <span class="manual-ui">Delete</span> takes two taps and removes the entry and the stored file together. Documents lists an impact only while its period includes today, so a finished period&rsquo;s impacts leave Documents on their own at rollover — they stay in the Admin list until they are deleted.</li>
+          <li><strong>Impacts</strong> (from Version 2026.11.04.178; the upload was simplified in Version 2026.11.04.179): the Admin area&rsquo;s <span class="manual-ui">Impacts</span> section is where the owner uploads the impact PDFs that Documents shows. Pick the PDF file and tap <span class="manual-ui">Upload impact PDF</span> &mdash; there is nothing else to fill in: the app reads the title and the period dates out of the document itself, in the background. If the document names a period the app already knows (like P10) but carries no dates, that period&rsquo;s dates are used; if no dates can be found at all, the impact runs from the upload day for 35 days and the Admin list marks it <em>(dates estimated)</em>. The upload shows its progress and its result on the spot. Every uploaded impact is listed in the section with its title, its period and its file name; <span class="manual-ui">Delete</span> takes two taps and removes the entry and the stored file together. Documents lists an impact only while its period includes today, so a finished period&rsquo;s impacts leave Documents on their own at rollover — they stay in the Admin list until they are deleted.</li>
         </ul>
       </div>
     </details>
@@ -7459,7 +7446,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.178</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.179</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -7899,87 +7886,29 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       <h2 id="adminTitle">Admin</h2>
       <button type="button" class="editor-x" id="adminClose" aria-label="Close admin">×</button>
     </div>
-    <h3 class="be-head">Signed-in users</h3>
-    <button type="button" class="history-open-btn" id="openUsersBtn"><span>Open Signed-in users<span class="sa-sub">Everyone who has signed in &mdash; opens in its own view</span></span><span class="sa-arrow" aria-hidden="true">&rsaquo;</span></button>
-    <div class="hist-summary"><p class="hist-empty">Signed-in users open in their own view, so this panel stays short however many people sign in.</p></div>
     <h3 class="be-head">Appointed admins</h3>
     <div id="adminAdmins"><p class="hist-empty">Loading…</p></div>
-    <h3 class="be-head">Banned users</h3>
-    <div id="adminBanned"><p class="hist-empty">Loading…</p></div>
-    <p class="theme-note">A banned user can&rsquo;t use signed-in features — if they&rsquo;re signed in when banned, they&rsquo;re signed out with a blocked message, and they can&rsquo;t love wines or make changes. Unban anyone from this list or from the Signed-in users window. Michael (halroben8@gmail.com) can&rsquo;t be banned.</p>
     <h3 class="be-head">Suggestions</h3>
     <div id="adminSuggestions"><p class="hist-empty">Loading…</p></div>
     <h3 class="be-head">App Contact messages</h3>
     <button type="button" class="history-open-btn" id="openContactMsgBtn"><span>App Contact Messages<span class="sa-sub">View messages sent from App Contact &mdash; opens in its own view</span></span><span class="sa-arrow" aria-hidden="true">&rsaquo;</span></button>
     <div class="hist-summary"><p class="hist-empty">Messages people send from Settings &rarr; Support &rarr; App Contact, newest first. Reply to them or delete them in their own view.</p></div>
-    <h3 class="be-head">Access requests</h3>
-    <button type="button" class="history-open-btn" id="openAppealsBtn"><span>Access Requests<span class="sa-sub" id="appealsBtnSub">Staff who were turned away at sign-in and asked for access &mdash; opens in its own view</span></span><span class="sa-arrow" aria-hidden="true">&rsaquo;</span></button>
-    <div class="hist-summary"><p class="hist-empty">Approving a request adds the person so their next sign-in gets straight in &mdash; no app update needed.</p></div>
     <h3 class="be-head">CVQA &mdash; competitor VQA</h3>
     <button type="button" class="history-open-btn" id="openCvqaBtn"><span>Select CVQA<span class="sa-sub">Tick the bottles that are competitor VQA (CVQA) &mdash; opens in its own view</span></span><span class="sa-arrow" aria-hidden="true">&rsaquo;</span></button>
     <div class="hist-summary"><p class="hist-empty">CVQA bottles are left out of Guess the Wine, so stores that don&rsquo;t carry them aren&rsquo;t at a disadvantage. Tick them here — the flag is shared for all stores.</p></div>
     <h3 class="be-head">Change history</h3>
     <button type="button" class="history-open-btn" id="openHistoryBtn"><span>Open Change history<span class="sa-sub">Every add and edit, newest change on top &mdash; opens in its own view</span></span><span class="sa-arrow" aria-hidden="true">&rsaquo;</span></button>
     <div id="adminLog" class="hist-summary"><p class="hist-empty">Change history opens in its own view, so this panel stays short however long the history grows.</p></div>
-    <h3 class="be-head">Name aliases</h3>
-    <div id="adminAliases"><p class="hist-empty">Loading&hellip;</p></div>
-    <input type="text" class="alias-input" id="aliasGoogleInput" placeholder="Name on their Google account (e.g. Cynthia Clark)" autocomplete="off">
-    <input type="text" class="alias-input" id="aliasEmployeeInput" placeholder="Name on the employee list (e.g. Cinthya Clark)" autocomplete="off">
-    <div class="editor-actions" style="justify-content:flex-start">
-      <button type="button" class="btn-save" id="aliasAddBtn">Add alias</button>
-    </div>
-    <p class="theme-note">For a staff member whose Google account name doesn&rsquo;t match the employee list &mdash; a different spelling, or a name they&rsquo;re better known by. The alias takes effect straight away, with no app update. Common short forms (Mike for Michael, Dave for David, Jennie for Jennifer) are already handled automatically.</p>
-    <div id="adminRecsAccessWrap" hidden>
-      <h3 class="be-head">Order recommendations</h3>
-      <div id="adminRecsAccess"><p class="hist-empty">Loading&hellip;</p></div>
-      <p class="theme-note">Owner only. While this is limited to the owner, nobody else sees Order recommendations in Documents; while it is off, nobody does &mdash; the owner included. Nothing underneath is deleted &mdash; turning it back restores it exactly as it was.</p>
-    </div>
-    <div id="adminTagsAccessWrap" hidden>
-      <h3 class="be-head">Romance tags</h3>
-      <div id="adminTagsAccess"><p class="hist-empty">Loading&hellip;</p></div>
-      <p class="theme-note">Owner only. While Romance tags are off, the Romance tags entry is hidden in Documents for everyone, the owner included. The tags themselves are not deleted &mdash; turning this back on restores the entry exactly as it was, with no app update.</p>
-    </div>
     <h3 class="be-head">Impacts</h3>
     <div id="adminImpacts"><p class="hist-empty">Loading&hellip;</p></div>
     <input type="file" class="impact-input" id="impactFile" accept="application/pdf,.pdf">
-    <input type="text" class="impact-input" id="impactTitle" placeholder="Title (defaults to the file name)" autocomplete="off">
-    <div class="impact-dates">
-      <label>Period starts<input type="date" class="impact-input" id="impactStart"></label>
-      <label>Period ends<input type="date" class="impact-input" id="impactEnd"></label>
-    </div>
     <div class="editor-actions" style="justify-content:flex-start">
       <button type="button" class="btn-save" id="impactUploadBtn">Upload impact PDF</button>
     </div>
     <p class="impact-status" id="impactUploadStatus" role="status"></p>
-    <p class="theme-note">Impact PDFs are kept in the shared list. Documents shows each impact only while its period includes today &mdash; when the period ends it leaves Documents on its own. Deleting an impact here removes its file as well.</p>
+    <p class="theme-note">Impact PDFs are kept in the shared list. The title and the period dates are read out of each PDF as it uploads &mdash; there is nothing to type in. Documents shows each impact only while its period includes today &mdash; when the period ends it leaves Documents on its own. Deleting an impact here removes its file as well.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="adminDone">Close</button>
-    </div>
-  </div>
-</div>
-
-<!-- Signed-in users (appointed admins only): a dedicated,
-     near-full-screen view opened from the Admin area — NOT a
-     long inline list inside the Admin panel, so the Admin panel
-     stays short however many people sign in. The list itself
-     scrolls inside this view alone, with the same Make admin /
-     Remove admin / Ban / Unban buttons on each row. Closing it
-     (back arrow, ×, Back to Admin, Escape or a tap outside)
-     returns to the Admin panel, which stays open underneath.
-     The overlay markup alone reveals nothing: the rows are
-     fetched only when an appointed admin opens it (see
-     openSignedInUsers / renderAdminUsers in the script). -->
-<div class="editor-overlay" id="usersOverlay" hidden>
-  <div class="editor-panel history-panel" role="dialog" aria-modal="true" aria-labelledby="usersTitle">
-    <div class="editor-head">
-      <button type="button" class="history-back" id="usersBack" aria-label="Back to Admin"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 12H4.5"/><path d="M10.5 5.5L4 12l6.5 6.5"/></svg></button>
-      <h2 id="usersTitle">Signed-in users</h2>
-      <button type="button" class="editor-x" id="usersClose" aria-label="Close signed-in users">&times;</button>
-    </div>
-    <p class="history-sub">Everyone who has signed in is listed here, most recently seen first. Use the buttons on a user&rsquo;s row: <strong>Make admin</strong> to appoint them (app owner only), <strong>Remove admin</strong> to undo it, <strong>Ban</strong> to block them, and <strong>Unban</strong> to reverse a ban. There is no appoint or ban by email — it is all done from this list.</p>
-    <div class="history-list" id="adminUsers"><p class="hist-empty">Loading&hellip;</p></div>
-    <div class="editor-actions">
-      <button type="button" class="btn-ghost" id="usersDone">Back to Admin</button>
     </div>
   </div>
 </div>
@@ -8074,22 +8003,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="contactMsgRefresh">Refresh</button>
       <button type="button" class="btn-save" id="contactMsgDone">Back to Admin</button>
-    </div>
-  </div>
-</div>
-
-<div class="editor-overlay" id="appealsOverlay" hidden>
-  <div class="editor-panel" role="dialog" aria-modal="true" aria-labelledby="appealsTitle">
-    <div class="editor-head">
-      <button type="button" class="history-back" id="appealsBack" aria-label="Back to Admin"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 12H4.5"/><path d="M10.5 5.5L4 12l6.5 6.5"/></svg></button>
-      <h2 id="appealsTitle">Access Requests</h2>
-      <button type="button" class="editor-x" id="appealsClose" aria-label="Close Access Requests">&times;</button>
-    </div>
-    <p class="history-sub">Requests from people whose sign-in was turned away, newest first. Approve adds the person so they can sign in; Deny leaves things as they are.</p>
-    <div id="appealsList"><p class="hist-empty">Loading&hellip;</p></div>
-    <div class="editor-actions">
-      <button type="button" class="btn-ghost" id="appealsRefresh">Refresh</button>
-      <button type="button" class="btn-save" id="appealsDone">Back to Admin</button>
     </div>
   </div>
 </div>
@@ -8235,7 +8148,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
        · commentCounts — product_id -> total comments, filled
          in the background by loadCommentCounts for the badges. */
   var commentsReady = null, commentsPid = '', commentCounts = {}, commentsCountsReady = null;
-  var signinOverlay = null, adminOverlay = null, bannedOverlay = null, suggestOverlay = null, historyOverlay = null, usersOverlay = null, contactMsgOverlay = null, gateOverlay = null;
+  var signinOverlay = null, adminOverlay = null, bannedOverlay = null, suggestOverlay = null, historyOverlay = null, contactMsgOverlay = null, gateOverlay = null;
   /* Icon paths for the Love heart and the comment bubble,
      declared HERE — before the init pass at the editor section
      adds those buttons to every baked-in row — because a var
@@ -17521,7 +17434,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      and reads them back newest first for appointed admins only. */
   signinOverlay = document.getElementById('signinOverlay');
   adminOverlay = document.getElementById('adminOverlay');
-  usersOverlay = document.getElementById('usersOverlay');
   bannedOverlay = document.getElementById('bannedOverlay');
   gateOverlay = document.getElementById('gateOverlay');
   suggestOverlay = document.getElementById('suggestOverlay');
@@ -19646,185 +19558,12 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      for an anonymous browsing session */
   /* .175: bans no longer block anything. The app uses no
      accounts to open or edit, so there is nothing to lock a
-     banned account out of; the blocklist stays in the Admin
-     area as a record only. Kept as a function because older
+     banned account out of; the blocklist stays in the shared
+     list as a record only (its Admin section was removed in
+     .179). Kept as a function because older
      call sites still name it — it now never acts. */
   function enforceBanIfNeeded(){
     return false;
-  }
-  function banUser(entry){
-    if(!isAppointed()){ syncToast('Only appointed admins can ban users.', true); return; }
-    if(!entry || (!entry.user_id && !entry.user_email)){ syncToast('Nothing to ban \u2014 no user or email given.', true); return; }
-    if(isBootstrapEmail(entry.user_email)){
-      syncToast('Michael (halroben8@gmail.com) can\u2019t be banned \u2014 he\u2019s the app owner.', true);
-      return;
-    }
-    if(authUser && banEntryMatchesUser(entry, authUser.id, authUser.email)){
-      syncToast('You can\u2019t ban yourself.', true);
-      return;
-    }
-    if(bannedReady !== true){
-      syncToast('Banning isn\u2019t set up yet \u2014 the banned_users table still needs to be created in the shared list.', true);
-      return;
-    }
-    if(findBanEntry(entry.user_id, entry.user_email)){
-      syncToast((entry.user_name || entry.user_email) + ' is already banned.', true);
-      return;
-    }
-    sb('banned_users', { method: 'POST', prefer: 'return=minimal', token: sbAuthToken(), body: {
-      user_id: entry.user_id || null, user_email: entry.user_email || null, user_name: entry.user_name || null,
-      banned_by: authDisplayName() + (authUser.email ? ' (' + authUser.email + ')' : '')
-    } }).then(function(){
-      sbLogChange(null, 'Banned user ' + (entry.user_name || entry.user_email || ''));
-      return loadBannedFull();
-    }).then(function(){
-      renderAdminUsers(); renderAdminBanned();
-      syncToast((entry.user_name || entry.user_email) + ' is now banned. They can\u2019t sign in or use signed-in features.', false);
-    }, function(err){
-      if(window.console) console.warn(err);
-      syncToast('Couldn\u2019t ban that user \u2014 check your connection and try again.', true);
-    });
-  }
-  function unbanUser(entry){
-    if(!isAppointed()){ syncToast('Only appointed admins can unban users.', true); return; }
-    if(!entry){ return; }
-    if(bannedReady !== true){
-      syncToast('Unbanning isn\u2019t set up yet \u2014 the banned_users table still needs to be created in the shared list.', true);
-      return;
-    }
-    var q;
-    if(entry.id) q = 'id=eq.' + encodeURIComponent(entry.id);
-    else if(entry.user_id) q = 'user_id=eq.' + encodeURIComponent(entry.user_id);
-    else q = 'user_email=eq.' + encodeURIComponent(entry.user_email || '');
-    sb('banned_users?' + q, { method: 'DELETE', prefer: 'return=minimal', token: sbAuthToken() }).then(function(){
-      sbLogChange(null, 'Unbanned user ' + (entry.user_name || entry.user_email || ''));
-      return loadBannedFull();
-    }).then(function(){
-      renderAdminUsers(); renderAdminBanned();
-      syncToast((entry.user_name || entry.user_email || 'That user') + ' is unbanned \u2014 they can sign in again.', false);
-    }, function(err){
-      if(window.console) console.warn(err);
-      syncToast('Couldn\u2019t unban that user \u2014 check your connection and try again.', true);
-    });
-  }
-  function fmtAdminTime(iso){
-    var d = iso ? new Date(iso) : null;
-    return (d && !isNaN(d.getTime())) ? d.toLocaleString([], { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
-  }
-  function adminLoading(box){
-    box.innerHTML = '';
-    var p = document.createElement('p');
-    p.className = 'hist-empty';
-    p.textContent = 'Loading\u2026';
-    box.appendChild(p);
-  }
-  function adminMsg(box, text){
-    box.innerHTML = '';
-    var p = document.createElement('p');
-    p.className = 'hist-empty';
-    p.textContent = text;
-    box.appendChild(p);
-  }
-  function renderAdminUsers(){
-    var box = document.getElementById('adminUsers');
-    if(!box) return;
-    adminLoading(box);
-    sb('user_signins?select=*&order=last_seen_at.desc', { token: sbAuthToken() }).then(function(list){
-      signinsReady = true;
-      box.innerHTML = '';
-      if(!list || !list.length){
-        adminMsg(box, 'No sign-ins recorded yet. When someone signs in with Google, they show up here with the time they were last seen.');
-        return;
-      }
-      var canManage = isBootstrapAdmin() && adminsReady === true;
-      var canBan = isAppointed() && bannedReady === true;
-      list.forEach(function(u){
-        var item = document.createElement('div');
-        item.className = 'be-user';
-        var nameLine = document.createElement('div');
-        var nm = document.createElement('span');
-        nm.className = 'be-name';
-        nm.textContent = displayNameFor(u, 'Signed-in user');
-        nameLine.appendChild(nm);
-        var appointed = isUserAppointed(u.user_id, u.user_email);
-        var isBootstrap = !!u.user_email && BOOTSTRAP_ADMIN_EMAILS.indexOf(String(u.user_email).toLowerCase()) !== -1;
-        var banEntry = findBanEntry(u.user_id, u.user_email);
-        var banned = !!banEntry && !isBootstrap;
-        if(isBootstrap){
-          var tag = document.createElement('span');
-          tag.className = 'be-tag';
-          tag.textContent = 'Admin \u2014 default';
-          nameLine.appendChild(tag);
-        } else if(appointed){
-          var tag2 = document.createElement('span');
-          tag2.className = 'be-tag';
-          tag2.textContent = 'Admin';
-          nameLine.appendChild(tag2);
-        }
-        if(banned){
-          var btag = document.createElement('span');
-          btag.className = 'be-tag banned';
-          btag.textContent = 'Banned';
-          nameLine.appendChild(btag);
-        }
-        item.appendChild(nameLine);
-        var meta = document.createElement('div');
-        meta.className = 'be-meta';
-        meta.textContent = (u.user_email || '') + (u.last_seen_at ? ' \u00B7 Last seen ' + fmtAdminTime(u.last_seen_at) : '') + (banned && banEntry.banned_by ? ' \u00B7 Banned by ' + banEntry.banned_by : '') + (banned && banEntry.created_at ? ' \u00B7 ' + fmtAdminTime(banEntry.created_at) : '');
-        item.appendChild(meta);
-        /* Appoint / remove lives on the user's own row, and only
-           Michael (bootstrap) sees the buttons — never on his own
-           row, since the default appointment can't be removed.
-           Ban / unban sits on the same row for every appointed
-           admin — never on Michael's row (he can't be banned)
-           and never on the viewer's own row */
-        var isSelf = !!authUser && (u.user_id === authUser.id || (!!u.user_email && !!authUser.email && String(u.user_email).toLowerCase() === String(authUser.email).toLowerCase()));
-        if(!isBootstrap && ((canManage) || (canBan && !isSelf))){
-          var actions = document.createElement('div');
-          actions.className = 'be-actions';
-          if(canManage){
-            var btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = appointed ? 'btn-ghost-small' : 'btn-save-small';
-            btn.textContent = appointed ? 'Remove admin' : 'Make admin';
-            btn.addEventListener('click', function(){
-              if(appointed) removeAdmin({ user_id: u.user_id, user_email: u.user_email, user_name: resolvedNameFor(u) || u.user_name || null });
-              else appointAdmin({ user_id: u.user_id, user_email: u.user_email, user_name: resolvedNameFor(u) || u.user_name || null });
-            });
-            actions.appendChild(btn);
-          }
-          if(canBan && !isSelf){
-            var bbtn = document.createElement('button');
-            bbtn.type = 'button';
-            bbtn.className = banned ? 'btn-save-small' : 'btn-ban-small';
-            bbtn.textContent = banned ? 'Unban' : 'Ban';
-            bbtn.addEventListener('click', function(){
-              if(banned) unbanUser(banEntry);
-              else banUser({ user_id: u.user_id, user_email: u.user_email, user_name: resolvedNameFor(u) || u.user_name || null });
-            });
-            actions.appendChild(bbtn);
-          }
-          item.appendChild(actions);
-        }
-        box.appendChild(item);
-      });
-      if(isAppointed() && bannedReady === false){
-        var bnote = document.createElement('p');
-        bnote.className = 'theme-note';
-        bnote.textContent = 'Banning is not set up yet: the banned_users table still needs to be created in the shared list. Once it exists, Ban and Unban buttons appear here and banned users are blocked from signing in.';
-        box.appendChild(bnote);
-      }
-      if(isBootstrapAdmin() && adminsReady === false){
-        var note = document.createElement('p');
-        note.className = 'theme-note';
-        note.textContent = 'Appointing admins is not set up yet: the app_admins table still needs to be created in the shared list. You can still open this area (you are appointed by default); appointing others starts working once the table exists.';
-        box.appendChild(note);
-      }
-    }, function(err){
-      if(window.console) console.warn(err);
-      signinsReady = false;
-      adminMsg(box, 'The signed-in users list is not set up yet \u2014 the user_signins table still needs to be created in the shared list. Once it exists, everyone who signs in is recorded here automatically.');
-    });
   }
   function renderAdminAdmins(){
     var box = document.getElementById('adminAdmins');
@@ -19885,7 +19624,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     if(!shown){
       var none = document.createElement('p');
       none.className = 'hist-empty';
-      none.textContent = 'No one else is appointed yet. Use Make admin on a user in the Signed-in users window.';
+      none.textContent = 'No one else is appointed yet.';
       box.appendChild(none);
     }
     if(!isBootstrapAdmin()){
@@ -19894,51 +19633,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       note.textContent = 'Only the app owner can add or remove appointed admins.';
       box.appendChild(note);
     }
-  }
-  function renderAdminBanned(){
-    var box = document.getElementById('adminBanned');
-    if(!box) return;
-    if(bannedReady === false){
-      adminMsg(box, 'Banning is not set up yet \u2014 the banned_users table still needs to be created in the shared list. Once it exists, banned users show up here and are blocked from signing in and from signed-in features.');
-      return;
-    }
-    if(bannedReady === null){ adminLoading(box); return; }
-    box.innerHTML = '';
-    var visible = bannedUsers.filter(function(b){ return !isBootstrapEmail(b.user_email); });
-    if(!visible.length){
-      adminMsg(box, 'No one is banned. Use Ban on a user in the Signed-in users window.');
-      return;
-    }
-    visible.forEach(function(b){
-      var item = document.createElement('div');
-      item.className = 'be-user';
-      var nl = document.createElement('div');
-      var ns = document.createElement('span');
-      ns.className = 'be-name';
-      ns.textContent = displayNameFor(b, 'Banned user');
-      nl.appendChild(ns);
-      var tg = document.createElement('span');
-      tg.className = 'be-tag banned';
-      tg.textContent = 'Banned';
-      nl.appendChild(tg);
-      item.appendChild(nl);
-      var meta = document.createElement('div');
-      meta.className = 'be-meta';
-      meta.textContent = (b.user_email || '') + (b.banned_by ? ' \u00B7 Banned by ' + b.banned_by : '') + (b.created_at ? ' \u00B7 ' + fmtAdminTime(b.created_at) : '');
-      item.appendChild(meta);
-      if(isAppointed()){
-        var actions = document.createElement('div');
-        actions.className = 'be-actions';
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'btn-save-small';
-        btn.textContent = 'Unban';
-        btn.addEventListener('click', function(){ unbanUser(b); });
-        actions.appendChild(btn);
-        item.appendChild(actions);
-      }
-      box.appendChild(item);
-    });
   }
   /* ----- Change history (dedicated view, from Admin ONLY) -----
      This is the one and only place change history is read, and
@@ -20216,7 +19910,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       sbLogChange(null, 'Made admin: ' + (entry.user_name || entry.user_email || ''));
       return loadAdminsFull();
     }).then(function(){
-      renderAdminUsers(); renderAdminAdmins();
+      renderAdminAdmins();
       syncToast((entry.user_name || entry.user_email) + ' is now an appointed admin.', false);
     }, function(err){
       if(window.console) console.warn(err);
@@ -20236,97 +19930,11 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       sbLogChange(null, 'Removed admin: ' + (entry.user_name || entry.user_email || ''));
       return loadAdminsFull();
     }).then(function(){
-      renderAdminUsers(); renderAdminAdmins();
+      renderAdminAdmins();
       syncToast((entry.user_name || entry.user_email || 'That user') + ' is no longer an appointed admin.', false);
     }, function(err){
       if(window.console) console.warn(err);
       syncToast('Couldn\u2019t remove that appointment \u2014 check your connection and try again.', true);
-    });
-  }
-  function empDisplayName(normalized){
-    return String(normalized || '').split(' ').map(function(w){ return w ? w.charAt(0).toUpperCase() + w.slice(1) : w; }).join(' ');
-  }
-  function renderAdminAliases(){
-    var box = document.getElementById('adminAliases');
-    if(!box) return;
-    if(aliasesReady === false){ adminMsg(box, 'Name aliases are not set up yet \u2014 the employee_name_aliases table still needs to be created in the shared list. Once it exists, aliases added here take effect with no app update.'); return; }
-    if(aliasesReady === null){ adminLoading(box); loadEmployeeAliases(); return; }
-    box.innerHTML = '';
-    var keys = Object.keys(employeeAliases).sort();
-    if(!keys.length){
-      var p = document.createElement('p'); p.className = 'hist-empty';
-      p.textContent = 'No aliases yet.';
-      box.appendChild(p); return;
-    }
-    keys.forEach(function(a){
-      var row = document.createElement('div'); row.className = 'be-user';
-      var left = document.createElement('div');
-      var nm = document.createElement('span'); nm.className = 'be-name'; nm.textContent = empDisplayName(a);
-      var sub = document.createElement('div'); sub.className = 'theme-note'; sub.textContent = 'signs in as this \u2192 matches ' + empDisplayName(employeeAliases[a]) + ' on the employee list';
-      left.appendChild(nm); left.appendChild(sub); row.appendChild(left);
-      var del = document.createElement('button'); del.type = 'button'; del.className = 'btn-ghost'; del.textContent = 'Delete';
-      del.addEventListener('click', function(){
-        if(del.dataset.armed){ deleteEmployeeAlias(a); }
-        else { del.dataset.armed = '1'; del.textContent = 'Tap again to delete'; setTimeout(function(){ del.dataset.armed = ''; del.textContent = 'Delete'; }, 3000); }
-      });
-      row.appendChild(del); box.appendChild(row);
-    });
-  }
-  function addEmployeeAlias(){
-    var g = document.getElementById('aliasGoogleInput');
-    var e = document.getElementById('aliasEmployeeInput');
-    if(!g || !e) return;
-    var ga = normalizeEmpName(g.value), em = normalizeEmpName(e.value);
-    if(!ga || !em){ syncToast('Fill in both names first.', true); return; }
-    if(employeesReady === true && employeeNames.indexOf(em) === -1){ syncToast('That second name isn\u2019t on the employee list \u2014 check its spelling against the list.', true); return; }
-    sb('employee_name_aliases', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', token: sbAuthToken(), body: { alias_normalized: ga, employee_name_normalized: em, added_by: authUser ? (authUser.email || '') : '' } }).then(function(){
-      employeeAliases[ga] = em; aliasesReady = true;
-      try{ localStorage.setItem(GATE_ALIAS_KEY, JSON.stringify(employeeAliases)); }catch(err){}
-      g.value = ''; e.value = '';
-      syncToast('Alias saved \u2014 ' + empDisplayName(ga) + ' now matches ' + empDisplayName(em) + '.');
-      renderAdminAliases(); evaluateGate();
-    }, function(err){ if(window.console) console.warn(err); syncToast('Couldn\u2019t save that alias \u2014 check your connection and try again.', true); });
-  }
-  function deleteEmployeeAlias(a){
-    sb('employee_name_aliases?alias_normalized=eq.' + encodeURIComponent(a), { method: 'DELETE', prefer: 'return=minimal', token: sbAuthToken() }).then(function(){
-      delete employeeAliases[a];
-      try{ localStorage.setItem(GATE_ALIAS_KEY, JSON.stringify(employeeAliases)); }catch(err){}
-      syncToast('Alias removed.');
-      renderAdminAliases(); evaluateGate();
-    }, function(err){ if(window.console) console.warn(err); syncToast('Couldn\u2019t remove that alias \u2014 check your connection and try again.', true); });
-  }
-  function renderAdminRecsAccess(){
-    var wrap = document.getElementById('adminRecsAccessWrap');
-    var box = document.getElementById('adminRecsAccess');
-    if(!wrap || !box) return;
-    if(!isBootstrapAdmin()){ wrap.hidden = true; return; }
-    wrap.hidden = false;
-    box.innerHTML = '';
-    var p = document.createElement('p'); p.className = 'hist-empty'; p.textContent = 'Loading\u2026'; box.appendChild(p);
-    sb('app_settings?select=value&key=eq.order_recs', { token: sbAuthToken() }).then(function(rows){
-      var val = (rows && rows.length) ? rows[0].value : 'michael-only';
-      if(val !== 'all' && val !== 'off') val = 'michael-only';
-      box.innerHTML = '';
-      var st = document.createElement('p'); st.className = 'theme-note';
-      st.textContent = val === 'all' ? 'Currently: everyone signed in can see Order recommendations.' : (val === 'off' ? 'Currently: Order recommendations are off for everyone, including Michael.' : 'Currently: only Michael can see Order recommendations.');
-      box.appendChild(st);
-      function recsSetBtn(label, next, toast){
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn-save'; b.style.marginRight = '8px'; b.style.marginBottom = '8px';
-        b.textContent = label;
-        b.addEventListener('click', function(){
-          sb('app_settings', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', token: sbAuthToken(), body: { key: 'order_recs', value: next, updated_at: new Date().toISOString() } }).then(function(){
-            syncToast(toast);
-            renderAdminRecsAccess();
-          }, function(err){ if(window.console) console.warn(err); syncToast('Couldn\u2019t change that setting \u2014 check your connection and try again.', true); });
-        });
-        box.appendChild(b);
-      }
-      if(val !== 'off') recsSetBtn('Turn off for everyone', 'off', 'Order recommendations are now off for everyone, including Michael.');
-      if(val !== 'michael-only') recsSetBtn('Limit to just Michael', 'michael-only', 'Order recommendations are now limited to Michael.');
-      if(val !== 'all') recsSetBtn('Let everyone see Order recommendations', 'all', 'Order recommendations are now visible to everyone signed in.');
-    }, function(err){
-      if(window.console) console.warn(err);
-      adminMsg(box, 'The app_settings table is not set up yet \u2014 once it exists, this switch starts working. Until then this switch does nothing.');
     });
   }
   /* ---------- Romance tags on/off (.171) ----------
@@ -20352,45 +19960,12 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       applyRomanceTagsVis();
     }, function(){ applyRomanceTagsVis(); });
   }
-  function renderAdminTagsAccess(){
-    var wrap = document.getElementById('adminTagsAccessWrap');
-    var box = document.getElementById('adminTagsAccess');
-    if(!wrap || !box) return;
-    if(!isBootstrapAdmin()){ wrap.hidden = true; return; }
-    wrap.hidden = false;
-    box.innerHTML = '';
-    var p = document.createElement('p'); p.className = 'hist-empty'; p.textContent = 'Loading\u2026'; box.appendChild(p);
-    sb('app_settings?select=value&key=eq.romance_tags', { token: sbAuthToken() }).then(function(rows){
-      var val = (rows && rows.length && rows[0].value === 'off') ? 'off' : 'on';
-      box.innerHTML = '';
-      var st = document.createElement('p'); st.className = 'theme-note';
-      st.textContent = val === 'off' ? 'Currently: Romance tags are off \u2014 the entry is hidden in Documents for everyone.' : 'Currently: Romance tags are on \u2014 the entry shows in Documents.';
-      box.appendChild(st);
-      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-save';
-      btn.textContent = val === 'off' ? 'Turn Romance tags back on' : 'Turn Romance tags off';
-      btn.addEventListener('click', function(){
-        var next = val === 'off' ? 'on' : 'off';
-        sb('app_settings', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', token: sbAuthToken(), body: { key: 'romance_tags', value: next, updated_at: new Date().toISOString() } }).then(function(){
-          romanceTagsVal = next;
-          try{ localStorage.setItem(TAGS_SETTING_KEY, next); }catch(e){}
-          applyRomanceTagsVis();
-          syncToast(next === 'off' ? 'Romance tags are now hidden for everyone.' : 'Romance tags are back on.');
-          renderAdminTagsAccess();
-        }, function(err){ if(window.console) console.warn(err); syncToast('Couldn\u2019t change that setting \u2014 check your connection and try again.', true); });
-      });
-      box.appendChild(btn);
-    }, function(err){
-      if(window.console) console.warn(err);
-      adminMsg(box, 'The app_settings table is not set up yet \u2014 once it exists, this switch starts working.');
-    });
-  }
-  var aliasAddBtnEl = document.getElementById('aliasAddBtn');
-  if(aliasAddBtnEl) aliasAddBtnEl.addEventListener('click', addEmployeeAlias);
   loadRomanceTagsAccess();
   /* ================= Impacts (.178) =================
      Impact PDFs are back, as an owner-managed feature: the
-     Admin area uploads them (PDF file + title + the period the
-     impact covers) to the shared list — the rows in the impacts
+     Admin area uploads them (the PDF file alone — the title
+     and the period it covers are read out of the document as it
+     uploads, since .179) to the shared list — the rows in the impacts
      table, the files in the public impacts storage bucket — and
      Documents lists the ones whose period includes today
      (America/Toronto) for everyone. Expiry is the date window
@@ -20499,7 +20074,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     var left = document.createElement('div');
     var nm = document.createElement('span'); nm.className = 'be-name'; nm.textContent = r.title || r.file_name || 'Impact';
     var sub = document.createElement('div'); sub.className = 'theme-note';
-    sub.textContent = impactPeriodLabel(r.period_start, r.period_end) + (r.file_name ? ' \u00b7 ' + r.file_name : '');
+    sub.textContent = impactPeriodLabel(r.period_start, r.period_end) + (impactDatesEstimated(r) ? ' \u00b7 (dates estimated)' : '') + (r.file_name ? ' \u00b7 ' + r.file_name : '');
     left.appendChild(nm); left.appendChild(sub); row.appendChild(left);
     var del = document.createElement('button'); del.type = 'button'; del.className = 'btn-ghost'; del.textContent = 'Delete';
     del.addEventListener('click', function(){
@@ -20514,37 +20089,400 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     if(!base) base = 'impact.pdf';
     return Date.now().toString(36) + '-' + base;
   }
+  /* ----- Reading the PDF itself (.179) -----
+     The upload form is just the file picker now: the title
+     and the period dates are read out of the document in the
+     background. The reader is small and forgiving \u2014 it
+     inflates the PDF's streams, builds the character map
+     from the ToUnicode tables the document itself carries,
+     and pulls the text out of the page content. Whatever it
+     cannot read falls back (a known period label, then
+     estimated dates) and the upload still goes ahead. */
+  function pdfLatin1(u8){
+    var s = '', CH = 65536;
+    for(var i = 0; i < u8.length; i += CH) s += String.fromCharCode.apply(null, u8.subarray(i, i + CH));
+    return s;
+  }
+  function pdfInflate(u8){
+    if(typeof DecompressionStream === 'undefined' || typeof ReadableStream === 'undefined') return Promise.resolve(null);
+    try{
+      var reader = new ReadableStream({ start: function(c){ c.enqueue(u8); c.close(); } }).pipeThrough(new DecompressionStream('deflate')).getReader();
+      var chunks = [];
+      var pump = function(){
+        return reader.read().then(function(r){
+          if(r.done) return;
+          chunks.push(r.value);
+          return pump();
+        });
+      };
+      return pump().then(function(){
+        var total = 0, i, out, off = 0;
+        for(i = 0; i < chunks.length; i++) total += chunks[i].length;
+        out = new Uint8Array(total);
+        for(i = 0; i < chunks.length; i++){ out.set(chunks[i], off); off += chunks[i].length; }
+        return out;
+      }, function(){ return null; });
+    }catch(e){ return Promise.resolve(null); }
+  }
+  function pdfHexText(hex){
+    /* A ToUnicode destination: UTF-16BE units (with or
+       without the BOM), decoded to a string */
+    var clean = String(hex || '').replace(/[^0-9A-Fa-f]/g, '');
+    var raw = '', i;
+    for(i = 0; i + 1 < clean.length; i += 2) raw += String.fromCharCode(parseInt(clean.substr(i, 2), 16));
+    if(clean.length % 2) raw += String.fromCharCode(parseInt(clean[clean.length - 1] + '0', 16));
+    if(raw.length >= 2 && raw.charCodeAt(0) === 0xFE && raw.charCodeAt(1) === 0xFF){
+      var t = '';
+      for(i = 2; i + 1 < raw.length; i += 2) t += String.fromCharCode((raw.charCodeAt(i) << 8) | raw.charCodeAt(i + 1));
+      return t;
+    }
+    if(raw.length >= 2 && raw.length % 2 === 0){
+      var t2 = '', bad = false;
+      for(i = 0; i + 1 < raw.length; i += 2){
+        var u = (raw.charCodeAt(i) << 8) | raw.charCodeAt(i + 1);
+        if(u === 0) bad = true;
+        t2 += String.fromCharCode(u);
+      }
+      if(!bad) return t2;
+    }
+    return raw;
+  }
+  function pdfParseCMap(text, map){
+    var sec, p, li;
+    var bfRe = /beginbfchar([\s\S]*?)endbfchar/g;
+    while((sec = bfRe.exec(text))){
+      var pairRe = /<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g;
+      while((p = pairRe.exec(sec[1]))){
+        var code = parseInt(p[1], 16);
+        if(!(code in map)) map[code] = pdfHexText(p[2]);
+      }
+    }
+    var brRe = /beginbfrange([\s\S]*?)endbfrange/g;
+    while((sec = brRe.exec(text))){
+      var lines = sec[1].split('\n');
+      for(li = 0; li < lines.length; li++){
+        var mm = /<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/.exec(lines[li]);
+        if(mm){
+          var lo = parseInt(mm[1], 16), hi = parseInt(mm[2], 16);
+          var dst = pdfHexText(mm[3]);
+          var base = dst.charCodeAt(dst.length - 1), prefix = dst.slice(0, -1);
+          for(var c = lo; c <= hi && c - lo < 2000; c++) if(!(c in map)) map[c] = prefix + String.fromCharCode(base + (c - lo));
+          continue;
+        }
+        var ma = /<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*\[([^\]]*)\]/.exec(lines[li]);
+        if(ma){
+          var lo2 = parseInt(ma[1], 16);
+          var items = ma[3].match(/<([0-9A-Fa-f]+)>/g) || [];
+          for(var ii = 0; ii < items.length; ii++) if(!((lo2 + ii) in map)) map[lo2 + ii] = pdfHexText(items[ii].slice(1, -1));
+        }
+      }
+    }
+  }
+  function pdfDecodeCodes(raw, map){
+    /* raw is a latin1 string of character codes. The fonts
+       in these documents use two-byte codes; try those first
+       and keep whichever reading loses fewer characters */
+    if(!map || !Object.keys(map).length) return raw;
+    var i, code, miss = 0, two = '';
+    if(raw.length >= 2 && raw.length % 2 === 0){
+      for(i = 0; i + 1 < raw.length; i += 2){
+        code = (raw.charCodeAt(i) << 8) | raw.charCodeAt(i + 1);
+        if(code in map) two += map[code];
+        else { miss++; two += '\ufffd'; }
+      }
+      if(miss * 3 <= raw.length / 2) return two;
+    }
+    var one = '';
+    for(i = 0; i < raw.length; i++){
+      code = raw.charCodeAt(i);
+      one += (code in map) ? map[code] : raw[i];
+    }
+    return one;
+  }
+  function pdfLiteralAt(str, i){
+    /* str[i] is '(' \u2014 returns [the raw string, the index
+       just past the closing ')'] */
+    var out = '', depth = 1;
+    i++;
+    while(i < str.length && depth > 0){
+      var ch = str[i];
+      if(ch === '\\'){
+        var nx = str[i + 1];
+        if(nx === 'n'){ out += '\n'; i += 2; }
+        else if(nx === 'r'){ out += '\r'; i += 2; }
+        else if(nx === 't'){ out += '\t'; i += 2; }
+        else if(nx === 'b'){ out += '\b'; i += 2; }
+        else if(nx === 'f'){ out += '\f'; i += 2; }
+        else if(nx === '(' || nx === ')' || nx === '\\'){ out += nx; i += 2; }
+        else if(nx === '\n'){ i += 2; }
+        else if(nx === '\r'){ i += 2; if(str[i] === '\n') i++; }
+        else if(nx >= '0' && nx <= '7'){
+          var oct = nx;
+          i += 2;
+          for(var k = 0; k < 2 && str[i] >= '0' && str[i] <= '7'; k++){ oct += str[i]; i++; }
+          out += String.fromCharCode(parseInt(oct, 8) & 0xFF);
+        }
+        else { out += nx; i += 2; }
+      }
+      else if(ch === '('){ depth++; out += ch; i++; }
+      else if(ch === ')'){ depth--; if(depth > 0) out += ch; i++; }
+      else { out += ch; i++; }
+    }
+    return [out, i];
+  }
+  function pdfHexRaw(content, i){
+    /* content[i] is '<' (not '<<') \u2014 returns [the raw code
+       bytes as a latin1 string, the index past '>'] */
+    var he = content.indexOf('>', i);
+    if(he < 0) return ['', content.length];
+    var hex = content.slice(i + 1, he).replace(/[^0-9A-Fa-f]/g, '');
+    var raw = '';
+    for(var j = 0; j + 1 < hex.length; j += 2) raw += String.fromCharCode(parseInt(hex.substr(j, 2), 16));
+    if(hex.length % 2) raw += String.fromCharCode(parseInt(hex[hex.length - 1] + '0', 16));
+    return [raw, he + 1];
+  }
+  function pdfContentText(content, map){
+    var frags = [], pieces = [], cur = null, inText = false, i = 0, n = content.length;
+    function flushCur(){ if(cur){ pieces.push(pdfDecodeCodes(cur, map)); cur = null; } }
+    function flushFrag(){ flushCur(); var t = pieces.join(''); pieces = []; if(t) frags.push(t); }
+    while(i < n){
+      if(!inText){
+        var bt = content.indexOf('BT', i);
+        if(bt < 0) break;
+        if((bt > 0 && /[A-Za-z0-9]/.test(content[bt - 1])) || /[A-Za-z0-9]/.test(content[bt + 2] || '')){ i = bt + 2; continue; }
+        inText = true; i = bt + 2; continue;
+      }
+      var ch = content[i];
+      if(ch === '('){
+        var lit = pdfLiteralAt(content, i);
+        if(cur === null) cur = '';
+        cur += lit[0]; i = lit[1];
+      } else if(ch === '<' && content[i + 1] !== '<'){
+        var hx = pdfHexRaw(content, i);
+        if(cur === null) cur = '';
+        cur += hx[0]; i = hx[1];
+      } else if(ch === '['){
+        var depth = 1;
+        i++;
+        if(cur === null) cur = '';
+        while(i < n && depth > 0){
+          var c2 = content[i];
+          if(c2 === '('){ var lit2 = pdfLiteralAt(content, i); cur += lit2[0]; i = lit2[1]; }
+          else if(c2 === '<' && content[i + 1] !== '<'){ var hx2 = pdfHexRaw(content, i); cur += hx2[0]; i = hx2[1]; }
+          else if(c2 === '['){ depth++; i++; }
+          else if(c2 === ']'){ depth--; i++; }
+          else if(c2 === '-' || (c2 >= '0' && c2 <= '9')){
+            var num = '';
+            while(i < n && /[-0-9.]/.test(content[i])){ num += content[i]; i++; }
+            var v = parseFloat(num);
+            /* a big backward kern inside a TJ array is a
+               word gap \u2014 keep it as a space (decoded text,
+               so the code alignment is never disturbed) */
+            if(!isNaN(v) && v <= -200 && cur){ flushCur(); pieces.push(' '); cur = ''; }
+          }
+          else i++;
+        }
+      } else if(/[A-Za-z'"*]/.test(ch)){
+        var op = '';
+        while(i < n && /[A-Za-z'"*]/.test(content[i])){ op += content[i]; i++; }
+        if(op === 'ET'){ flushFrag(); inText = false; }
+        else if(op === 'Tj' || op === 'TJ' || op === "'" || op === '"' || op === 'Td' || op === 'TD' || op === 'T*') flushFrag();
+      } else i++;
+    }
+    flushFrag();
+    return frags;
+  }
+  function extractPdfText(buf){
+    var bytes = new Uint8Array(buf);
+    var s = pdfLatin1(bytes);
+    var jobs = [], idx = 0, guard = 0;
+    while(guard++ < 500){
+      var si = s.indexOf('stream', idx);
+      if(si < 0) break;
+      if(s.slice(si - 3, si) === 'end'){ idx = si + 6; continue; }
+      var start = si + 6;
+      if(s[start] === '\r' && s[start + 1] === '\n') start += 2;
+      else if(s[start] === '\n' || s[start] === '\r') start += 1;
+      var dict = s.slice(Math.max(0, si - 400), si);
+      var end = -1;
+      var lms = dict.match(/\/Length\s+\d+(?!\s+\d+\s+R)/g);
+      if(lms){
+        var cand = start + parseInt(lms[lms.length - 1].replace(/\D+/g, ''), 10);
+        if(s.slice(cand, cand + 12).replace(/^[\r\n]+/, '').indexOf('endstream') === 0) end = cand;
+      }
+      if(end < 0){
+        var ei = s.indexOf('endstream', start);
+        if(ei < 0) break;
+        end = ei;
+        if(s[end - 1] === '\n') end--;
+        if(s[end - 1] === '\r') end--;
+      }
+      idx = end + 2;
+      if(/\/Subtype\s*\/Image/.test(dict) || /\/Length1\b/.test(dict) || /\/ObjStm\b/.test(dict) || /\/XRef\b/.test(dict)) continue;
+      jobs.push({ data: bytes.subarray(start, end), flate: /FlateDecode/.test(dict) });
+      if(jobs.length >= 300) break;
+    }
+    var texts = [];
+    var chain = Promise.resolve();
+    jobs.forEach(function(job){
+      chain = chain.then(function(){
+        if(job.flate) return pdfInflate(job.data).then(function(out){ texts.push(out ? pdfLatin1(out) : null); });
+        texts.push(pdfLatin1(job.data));
+      });
+    });
+    return chain.then(function(){
+      var map = {}, frags = [], i, j, t;
+      for(i = 0; i < texts.length; i++){
+        t = texts[i];
+        if(t && (t.indexOf('beginbfchar') >= 0 || t.indexOf('beginbfrange') >= 0)) pdfParseCMap(t, map);
+      }
+      for(i = 0; i < texts.length; i++){
+        t = texts[i];
+        if(t && t.indexOf(' Tf') >= 0 && t.indexOf('BT') >= 0 && t.indexOf('begincmap') < 0){
+          var f = pdfContentText(t, map);
+          for(j = 0; j < f.length; j++) frags.push(f[j]);
+          if(frags.length > 4000) break;
+        }
+      }
+      return frags;
+    });
+  }
+  var IMPACT_MONTHS = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12, jan: 1, feb: 2, mar: 3, apr: 4, jun: 6, jul: 7, aug: 8, sept: 9, oct: 10, nov: 11, dec: 12 };
+  function impactMonthNum(w){
+    return IMPACT_MONTHS[String(w || '').toLowerCase().replace(/\.$/, '')] || 0;
+  }
+  function impactISO(y, m, d){
+    if(!y || m < 1 || m > 12 || d < 1 || d > 31) return null;
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    if(dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+    return y + '-' + ('0' + m).slice(-2) + '-' + ('0' + d).slice(-2);
+  }
+  function addDaysISO(iso, days){
+    var p = String(iso || '').split('-');
+    if(p.length !== 3) return iso;
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]) + days * 86400000);
+    return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
+  }
+  function impactKnownPeriod(label){
+    /* The period dates the app already knows: the sale
+       periods are named for their period (P8 LTOs, P9 LTOs,
+       P10 LTOs) and carry their start and end dates */
+    if(typeof SALE_PERIODS === 'undefined' || !SALE_PERIODS) return null;
+    for(var i = 0; i < SALE_PERIODS.length; i++){
+      var sp = SALE_PERIODS[i];
+      var m = /^\s*P(\d{1,2})\b/.exec(sp && sp.name ? sp.name : '');
+      if(m && 'P' + m[1] === label && sp.start && sp.end){
+        var f = function(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+        return { start: f(sp.start), end: f(sp.end) };
+      }
+    }
+    return null;
+  }
+  function parseImpactText(frags, fileName, today){
+    var lines = [];
+    (frags || []).forEach(function(f){
+      String(f).split('\n').forEach(function(x){ lines.push(x); });
+    });
+    var flat = lines.join(' ').replace(/\s+/g, ' ');
+    var MN = '(January|February|March|April|May|June|July|August|September|October|November|December|Sept\\.|Sept|Sep\\.|Sep|Jan\\.|Jan|Feb\\.|Feb|Mar\\.|Mar|Apr\\.|Apr|Jun\\.|Jun|Jul\\.|Jul|Aug\\.|Aug|Oct\\.|Oct|Nov\\.|Nov|Dec\\.|Dec)';
+    var DASH = '\\s*(?:-|\\u2013|\\u2014|to)\\s*';
+    function valid(r){ return !!(r && r.start && r.end && r.start <= r.end); }
+    var range = null, mm = null;
+    /* The date range printed in the document, fullest form
+       first: both years, then one year, then none (resolved
+       against today) */
+    var reA = new RegExp(MN + '\\s+(\\d{1,2})(?:st|nd|rd|th)?\\s*,?\\s+(\\d{4})' + DASH + MN + '\\s+(\\d{1,2})(?:st|nd|rd|th)?\\s*,?\\s+(\\d{4})', 'i');
+    if((mm = reA.exec(flat))) range = { start: impactISO(+mm[3], impactMonthNum(mm[1]), +mm[2]), end: impactISO(+mm[6], impactMonthNum(mm[4]), +mm[5]) };
+    if(!valid(range)){
+      range = null;
+      var reB = new RegExp(MN + '\\s+(\\d{1,2})(?:st|nd|rd|th)?' + DASH + MN + '\\s+(\\d{1,2})(?:st|nd|rd|th)?\\s*,?\\s+(\\d{4})', 'i');
+      if((mm = reB.exec(flat))){
+        var ey = +mm[5], smB = impactMonthNum(mm[1]), emB = impactMonthNum(mm[3]);
+        range = { start: impactISO(smB > emB ? ey - 1 : ey, smB, +mm[2]), end: impactISO(ey, emB, +mm[4]) };
+      }
+    }
+    if(!valid(range)){
+      range = null;
+      var reC = new RegExp(MN + '\\s+(\\d{1,2})(?:st|nd|rd|th)?' + DASH + MN + '\\s+(\\d{1,2})(?:st|nd|rd|th)?(?!\\s*,?\\s+\\d{4})', 'i');
+      if((mm = reC.exec(flat))){
+        var ty = +String(today).slice(0, 4), smC = impactMonthNum(mm[1]), emC = impactMonthNum(mm[3]);
+        var cs = impactISO(ty, smC, +mm[2]), ce = impactISO(emC < smC ? ty + 1 : ty, emC, +mm[4]);
+        if(cs && ce && ce < addDaysISO(today, -60)){ cs = impactISO(ty + 1, smC, +mm[2]); ce = impactISO((emC < smC ? ty + 1 : ty) + 1, emC, +mm[4]); }
+        range = { start: cs, end: ce };
+      }
+    }
+    /* The title: the document's own impact heading \u2014 a line
+       naming the period and the word Impact \u2014 then any short
+       line mentioning Impact, then the file name */
+    var title = '', li, L;
+    for(li = 0; li < lines.length && !title; li++){
+      L = lines[li].trim();
+      if(L.length <= 90 && /P\s?\d{1,2}\b/.test(L) && /impact/i.test(L)) title = L;
+    }
+    if(!title){
+      for(li = 0; li < lines.length; li++){
+        L = lines[li].trim();
+        if(L.length >= 6 && L.length <= 90 && /impact/i.test(L) && !/last updated/i.test(L)){ title = L; break; }
+      }
+    }
+    if(!title) title = String(fileName || 'Impact').replace(/\.pdf$/i, '');
+    var lm = /\bP(\d{1,2})\b/.exec(title) || /\bP(\d{1,2})\b/.exec(flat);
+    var estimated = false;
+    if(!valid(range)){
+      range = lm ? impactKnownPeriod('P' + lm[1]) : null;
+      if(!valid(range)){ range = { start: today, end: addDaysISO(today, 35) }; estimated = true; }
+    }
+    return { title: title, start: range.start, end: range.end, estimated: estimated };
+  }
+  function impactDatesEstimated(r){
+    /* A row's dates were the last-resort estimate when they
+       are exactly the upload day (Toronto) and 35 days on \u2014
+       derived from the row itself, so no extra column is
+       needed to mark them in the Admin list */
+    if(!r || !r.uploaded_at || !r.period_start || !r.period_end) return false;
+    var d = new Date(r.uploaded_at);
+    if(isNaN(d.getTime())) return false;
+    var up;
+    try{
+      up = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+    }catch(e){
+      up = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    }
+    return r.period_start === up && r.period_end === addDaysISO(up, 35);
+  }
   function uploadImpact(){
     var st = document.getElementById('impactUploadStatus');
     var fEl = document.getElementById('impactFile');
-    var tEl = document.getElementById('impactTitle');
-    var sEl = document.getElementById('impactStart');
-    var eEl = document.getElementById('impactEnd');
     var btn = document.getElementById('impactUploadBtn');
     function say(msg){ if(st) st.textContent = msg; }
     var file = fEl && fEl.files && fEl.files[0];
     if(!file){ say('Choose a PDF file first.'); return; }
     if(!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf'){ say('That file is not a PDF \u2014 impacts are PDF files.'); return; }
-    var start = sEl ? sEl.value : '', end = eEl ? eEl.value : '';
-    if(!start || !end){ say('Set the period start and end dates first.'); return; }
-    if(end < start){ say('The period ends before it starts \u2014 fix the dates and try again.'); return; }
-    var title = (tEl && tEl.value.trim()) || file.name.replace(/\.pdf$/i, '');
     var path = impactFilePath(file.name);
     if(btn) btn.disabled = true;
-    say('Uploading ' + file.name + '\u2026');
-    sbStorageReq('object/impacts/' + encodeURIComponent(path), { method: 'POST', contentType: 'application/pdf', body: file }).then(function(){
-      return sb('impacts', { method: 'POST', prefer: 'return=representation', token: sbAuthToken(), body: { title: title, file_name: file.name, storage_path: path, period_start: start, period_end: end } });
-    }).then(function(){
-      say('Uploaded \u2014 \u201c' + title + '\u201d is saved, and shows in Documents while its period includes today.');
-      if(fEl) fEl.value = ''; if(tEl) tEl.value = '';
-      renderAdminImpacts(); loadDocsImpacts();
-    }, function(err){
-      if(window.console) console.warn(err);
-      /* A half-finished upload leaves nothing behind: if the
-         file went up but the row did not (or the other way
-         round), try to remove the stored file again */
-      sbStorageReq('object/impacts/' + encodeURIComponent(path), { method: 'DELETE' }).catch(function(){});
-      say('Upload failed \u2014 nothing was saved. Check your connection and try again.');
+    say('Reading ' + file.name + '\u2026');
+    /* Reading the PDF never blocks the upload: whatever
+       could not be read falls back inside parseImpactText */
+    var read = Promise.resolve().then(function(){ return file.arrayBuffer(); }).then(function(buf){
+      return extractPdfText(buf);
+    }, function(){ return []; });
+    read.then(null, function(){ return []; }).then(function(frags){
+      var info = parseImpactText(frags, file.name, gvTodayToronto());
+      say('Uploading ' + file.name + '\u2026');
+      return sbStorageReq('object/impacts/' + encodeURIComponent(path), { method: 'POST', contentType: 'application/pdf', body: file }).then(function(){
+        return sb('impacts', { method: 'POST', prefer: 'return=representation', token: sbAuthToken(), body: { title: info.title, file_name: file.name, storage_path: path, period_start: info.start, period_end: info.end } });
+      }).then(function(){
+        say('Uploaded \u2014 \u201c' + info.title + '\u201d, ' + impactPeriodLabel(info.start, info.end) + (info.estimated ? ' (dates estimated \u2014 none could be read from the PDF).' : ', read from the PDF.') + ' It shows in Documents while its period includes today.');
+        if(fEl) fEl.value = '';
+        renderAdminImpacts(); loadDocsImpacts();
+      }, function(err){
+        if(window.console) console.warn(err);
+        /* A half-finished upload leaves nothing behind: if the
+           file went up but the row did not (or the other way
+           round), try to remove the stored file again */
+        sbStorageReq('object/impacts/' + encodeURIComponent(path), { method: 'DELETE' }).catch(function(){});
+        say('Upload failed \u2014 nothing was saved. Check your connection and try again.');
+      });
     }).then(function(){ if(btn) btn.disabled = false; });
   }
   function deleteImpact(r, btn){
@@ -20580,31 +20518,17 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     document.body.style.overflow = 'hidden';
     document.getElementById('adminClose').focus();
     renderAdminAdmins();
-    renderAdminBanned();
     renderAdminSuggestions();
-    renderAdminAliases();
-    renderAdminRecsAccess();
-    renderAdminTagsAccess();
     renderAdminImpacts();
-    /* Signed-in users are NOT rendered here any more: they open
-       in their own dedicated view from the button in this panel
-       (see openSignedInUsers), so opening Admin never fetches
-       or renders the — potentially very long — users list */
     /* Change history is NOT rendered here any more: it opens in
        its own dedicated view from the button in this panel (see
        openChangeHistory), so opening Admin never fetches or
        renders the — potentially very long — history list */
     /* Refresh the appointments in the background too, so the
-       Appointed admins list and the appoint buttons on the
-       Signed-in users list reflect any change made elsewhere
+       Appointed admins list reflects any change made elsewhere
        since this session started */
     loadAdminsFull().then(function(){
-      if(adminOverlay && !adminOverlay.hidden){ if(usersOverlay && !usersOverlay.hidden) renderAdminUsers(); renderAdminAdmins(); }
-    });
-    /* Same for the blocklist, so the Banned tags, the Ban /
-       Unban buttons and the Banned users list are current */
-    loadBannedFull().then(function(){
-      if(adminOverlay && !adminOverlay.hidden){ if(usersOverlay && !usersOverlay.hidden) renderAdminUsers(); renderAdminBanned(); }
+      if(adminOverlay && !adminOverlay.hidden) renderAdminAdmins();
     });
   }
   function closeAdmin(){
@@ -20612,7 +20536,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     /* The dedicated Change history view sits above Admin and
        returns to it — it never outlives Admin itself */
     if(historyOverlay && !historyOverlay.hidden) historyOverlay.hidden = true;
-    if(usersOverlay && !usersOverlay.hidden) usersOverlay.hidden = true;
     adminOverlay.hidden = true;
     if(editorOverlay.hidden && storeOverlay.hidden && settingsOverlay.hidden && knowledgeOverlay.hidden && sampleOverlay.hidden && cheatOverlay.hidden && supportOverlay.hidden && scannerOverlay.hidden && scanLinkOverlay.hidden && signinOverlay.hidden && suggestOverlay.hidden) document.body.style.overflow = '';
   }
@@ -20637,45 +20560,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   document.addEventListener('keydown', function(ev){
     /* Escape belongs to the Change history view while it is
        open (its own handler below closes it back to Admin) */
-    if(ev.key === 'Escape' && adminOverlay && !adminOverlay.hidden && !(historyOverlay && !historyOverlay.hidden) && !(usersOverlay && !usersOverlay.hidden)) closeAdmin();
-  });
-  /* ----- Signed-in users view open / close (from Admin) ----- */
-  function openSignedInUsers(){
-    /* The gate, re-checked at this door too: no appointment, no
-       view — and the rows are never fetched */
-    if(!isAppointed()){
-      syncToast('The Signed-in users list is restricted to appointed admins.', true);
-      return;
-    }
-    if(!usersOverlay) return;
-    usersOverlay.hidden = false;
-    document.body.style.overflow = 'hidden';
-    renderAdminUsers();
-    var back = document.getElementById('usersBack');
-    if(back) back.focus();
-  }
-  function closeSignedInUsers(){
-    if(!usersOverlay || usersOverlay.hidden) return;
-    usersOverlay.hidden = true;
-    /* Admin stays open underneath, so the page stays locked;
-       only if Admin was closed first does closing the users
-       view hand scrolling back (the same check every other
-       panel close makes) */
-    if(adminOverlay && !adminOverlay.hidden){
-      document.body.style.overflow = 'hidden';
-    } else if(editorOverlay.hidden && storeOverlay.hidden && settingsOverlay.hidden && knowledgeOverlay.hidden && sampleOverlay.hidden && cheatOverlay.hidden && supportOverlay.hidden && scannerOverlay.hidden && scanLinkOverlay.hidden && signinOverlay.hidden && suggestOverlay.hidden && bannedOverlay.hidden){
-      document.body.style.overflow = '';
-    }
-    var opener = document.getElementById('openUsersBtn');
-    if(opener && adminOverlay && !adminOverlay.hidden) opener.focus();
-  }
-  document.getElementById('openUsersBtn').addEventListener('click', openSignedInUsers);
-  document.getElementById('usersBack').addEventListener('click', closeSignedInUsers);
-  document.getElementById('usersClose').addEventListener('click', closeSignedInUsers);
-  document.getElementById('usersDone').addEventListener('click', closeSignedInUsers);
-  if(usersOverlay) usersOverlay.addEventListener('click', function(ev){ if(ev.target === usersOverlay) closeSignedInUsers(); });
-  document.addEventListener('keydown', function(ev){
-    if(ev.key === 'Escape' && usersOverlay && !usersOverlay.hidden) closeSignedInUsers();
+    if(ev.key === 'Escape' && adminOverlay && !adminOverlay.hidden && !(historyOverlay && !historyOverlay.hidden)) closeAdmin();
   });
   /* ----- Change history view open / close (from Admin) ----- */
   document.getElementById('openHistoryBtn').addEventListener('click', openChangeHistory);
@@ -21210,150 +21095,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       say(isNetworkError(err) ? 'No connection right now \u2014 try again when you have one.' : 'Couldn\u2019t send your request just now \u2014 try again in a moment.');
     });
   });
-  function openAppeals(){
-    var ov = document.getElementById('appealsOverlay');
-    if(!ov) return;
-    if(!isAppointed()){ syncToast('Access Requests are for admins only.', true); return; }
-    ov.hidden = false;
-    document.body.style.overflow = 'hidden';
-    renderAppeals();
-    var back = document.getElementById('appealsBack');
-    if(back) back.focus();
-  }
-  function closeAppeals(){
-    var ov = document.getElementById('appealsOverlay');
-    if(!ov || ov.hidden) return;
-    ov.hidden = true;
-    if(adminOverlay && !adminOverlay.hidden){
-      document.body.style.overflow = 'hidden';
-    } else if(editorOverlay.hidden && storeOverlay.hidden && settingsOverlay.hidden && knowledgeOverlay.hidden && sampleOverlay.hidden && cheatOverlay.hidden && supportOverlay.hidden && scannerOverlay.hidden && scanLinkOverlay.hidden && signinOverlay.hidden && suggestOverlay.hidden && bannedOverlay.hidden){
-      document.body.style.overflow = '';
-    }
-    var opener = document.getElementById('openAppealsBtn');
-    if(opener && adminOverlay && !adminOverlay.hidden) opener.focus();
-  }
-  function renderAppeals(){
-    var box = document.getElementById('appealsList');
-    if(!box) return;
-    adminLoading(box);
-    sb('signin_appeals?select=*&order=created_at.desc&limit=200', { token: sbAuthToken() }).then(function(list){
-      box.innerHTML = '';
-      if(!list || !list.length){
-        adminMsg(box, 'No requests yet. When someone is turned away at sign-in and taps Request access, their request shows up here, newest first.');
-        return;
-      }
-      list.forEach(function(a){ box.appendChild(buildAppealItem(a)); });
-    }, function(err){
-      if(window.console) console.warn(err);
-      if(isNetworkError(err)){ adminMsg(box, 'No connection right now \u2014 requests can\u2019t load offline.'); return; }
-      adminMsg(box, 'Access Requests are not set up yet \u2014 the signin_appeals table still needs to be created in the shared list. Once it exists, requests show up here, newest first.');
-    });
-  }
-  function buildAppealItem(a){
-    var item = document.createElement('div');
-    item.className = 'be-sug';
-    var nl = document.createElement('div');
-    var ns = document.createElement('span');
-    ns.className = 'be-name';
-    ns.textContent = ((a.first_name || '') + ' ' + (a.last_name || '')).trim() || 'No name given';
-    nl.appendChild(ns);
-    var st = document.createElement('span');
-    st.className = 'be-sug-meta';
-    st.textContent = '  \u00B7  ' + (a.status === 'approved' ? 'Approved' : (a.status === 'denied' ? 'Denied' : 'Waiting'));
-    nl.appendChild(st);
-    item.appendChild(nl);
-    var bits = [];
-    if(a.store_number) bits.push('Store ' + a.store_number);
-    if(a.work_email) bits.push(a.work_email);
-    if(a.google_name) bits.push('Google: ' + a.google_name + (a.google_email ? ' (' + a.google_email + ')' : ''));
-    if(a.created_at) bits.push('Sent ' + fmtAdminTime(a.created_at));
-    var meta = document.createElement('div');
-    meta.className = 'be-sug-meta';
-    meta.textContent = bits.join(' \u00B7 ');
-    item.appendChild(meta);
-    if(a.status === 'pending'){
-      var actions = document.createElement('div');
-      actions.className = 'be-actions';
-      actions.style.cssText = 'display:flex;gap:8px;margin-top:8px;flex-wrap:wrap';
-      var okBtn = document.createElement('button');
-      okBtn.type = 'button';
-      okBtn.className = 'btn-save-small';
-      okBtn.textContent = 'Approve';
-      var noBtn = document.createElement('button');
-      noBtn.type = 'button';
-      noBtn.className = 'btn-danger-small';
-      noBtn.textContent = 'Deny';
-      okBtn.addEventListener('click', function(){ decideAppeal(a, true, okBtn, noBtn); });
-      noBtn.addEventListener('click', function(){ decideAppeal(a, false, okBtn, noBtn); });
-      actions.appendChild(okBtn);
-      actions.appendChild(noBtn);
-      item.appendChild(actions);
-    }
-    return item;
-  }
-  function decideAppeal(a, approve, okBtn, noBtn){
-    if(okBtn) okBtn.disabled = true;
-    if(noBtn) noBtn.disabled = true;
-    var finish = function(status){
-      return sb('signin_appeals?id=eq.' + encodeURIComponent(a.id), { method: 'PATCH', prefer: 'return=minimal', token: sbAuthToken(), body: { status: status, decided_at: new Date().toISOString() } });
-    };
-    var chain;
-    if(approve){
-      var display = ((a.first_name || '') + ' ' + (a.last_name || '')).trim();
-      var formNorm = normalizeEmpName(display);
-      var googleNorm = normalizeEmpName(a.google_name || '');
-      chain = Promise.resolve();
-      if(formNorm && employeeNames.indexOf(formNorm) < 0){
-        chain = chain.then(function(){
-          return sb('employee_allowlist', { method: 'POST', prefer: 'return=minimal', token: sbAuthToken(), body: { name_normalized: formNorm, display_name: display, source: 'access-request' } });
-        });
-      }
-      if(formNorm && googleNorm && googleNorm !== formNorm && employeeAliases[googleNorm] !== formNorm){
-        chain = chain.then(function(){
-          return sb('employee_name_aliases?on_conflict=alias_normalized', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', token: sbAuthToken(), body: { alias_normalized: googleNorm, employee_name_normalized: formNorm, added_by: 'Access request' } });
-        });
-      }
-      chain = chain.then(function(){ return finish('approved'); });
-    } else {
-      chain = finish('denied');
-    }
-    chain.then(function(){
-      if(approve){
-        syncToast('Approved \u2014 ' + ((a.first_name || '') + ' ' + (a.last_name || '')).trim() + ' can sign in now.');
-        loadEmployees();
-        loadEmployeeAliases();
-      } else {
-        syncToast('Request denied.');
-      }
-      renderAppeals();
-      refreshAppealBadge();
-    }, function(err){
-      if(window.console) console.warn('Access request decision failed:', err);
-      syncToast('That didn\u2019t go through \u2014 check the connection and try again.', true);
-      if(okBtn) okBtn.disabled = false;
-      if(noBtn) noBtn.disabled = false;
-    });
-  }
-  var appealToastCount = -1;
-  function refreshAppealBadge(){
-    if(!authUser || !isAppointed()) return;
-    sb('signin_appeals?select=id&status=eq.pending', { token: sbAuthToken() }).then(function(rows){
-      var n = (rows || []).length;
-      var sub = document.getElementById('appealsBtnSub');
-      if(sub) sub.textContent = n ? (n + (n === 1 ? ' request' : ' requests') + ' waiting for your decision \u2014 opens in its own view') : 'Staff who were turned away at sign-in and asked for access \u2014 opens in its own view';
-      if(n > 0 && n !== appealToastCount) syncToast(n + (n === 1 ? ' access request is' : ' access requests are') + ' waiting \u2014 Admin \u2192 Access Requests.');
-      appealToastCount = n;
-    }, function(){});
-  }
-  var openAppealsBtn = document.getElementById('openAppealsBtn');
-  if(openAppealsBtn) openAppealsBtn.addEventListener('click', openAppeals);
-  ['appealsBack', 'appealsClose', 'appealsDone'].forEach(function(id){
-    var el = document.getElementById(id);
-    if(el) el.addEventListener('click', closeAppeals);
-  });
-  var appealsRefreshBtn = document.getElementById('appealsRefresh');
-  if(appealsRefreshBtn) appealsRefreshBtn.addEventListener('click', renderAppeals);
-
   function openContactMessages(){
     if(!isAppointed()){
       syncToast('App Contact messages are restricted to appointed admins.', true);
@@ -22540,10 +22281,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      while any dialog is open so an edit in progress is never
      overwritten mid-type */
   setInterval(function(){
-    /* .175: no gate or blocklist rides the tick any more —
-       the only periodic Admin-side refresh left is the
-       access-request count for the signed-in owner */
-    if(authUser) refreshAppealBadge();
     loadRomanceTagsAccess();
     if(!editorOverlay.hidden || !storeOverlay.hidden || !settingsOverlay.hidden || !welcomeOverlay.hidden || !knowledgeOverlay.hidden || !sampleOverlay.hidden || !cheatOverlay.hidden || !supportOverlay.hidden || !scannerOverlay.hidden || !scanLinkOverlay.hidden || !signinOverlay.hidden || !adminOverlay.hidden || (suggestOverlay && !suggestOverlay.hidden)) return;
     /* Re-derive the scheduled sales too (the day-switch check
