@@ -1,6 +1,6 @@
 {
-  "versionName": "2026.11.04.174",
-  "versionCode": 2026110574,
-  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.174/Grapevine-2026.11.04.174.apk",
-  "notes": "Backstock fix: counts saved to the shared list now always show in the Backstock list for their store (the app shell's older injected copies are gone, the shared count wins over a stale on-device copy, and scanner Inventory saves at other stores use that store's own counts)."
+  "versionName": "2026.11.04.175",
+  "versionCode": 2026110575,
+  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.175/Grapevine-2026.11.04.175.apk",
+  "notes": "No sign-in needed: the app opens straight into the product list and everything \u2014 browsing, loves, adding and editing products, backstock, comments, suggestions \u2014 works without an account. Game high scores are saved under a name you type (remembered on your device). The Admin area alone asks for a sign-in, and only the app owner's Google account opens it."
 }

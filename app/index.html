@@ -808,6 +808,9 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   .hs-form[hidden]{display:none !important}
   .hs-signin-btn{margin-top:10px;width:100%;min-height:48px}
   .hs-signin-btn[hidden]{display:none !important}
+  .hs-name-label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px;text-align:left}
+  .hs-name-input{width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #cbb8e8;border-radius:10px;font:inherit;background:#fff;color:#241536}
+  .hs-name-input[hidden]{display:none}
   .hs-msg{margin:9px 0 0;font-size:13.5px;line-height:1.5;font-weight:650;color:var(--plum)}
   :root[data-theme="dark"] .hs-msg{color:var(--lilac)}
   .hs-msg[hidden]{display:none !important}
@@ -1966,17 +1969,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      out by the blocklist check) */
   .banned-panel{max-width:440px}
   .banned-panel p{line-height:1.55;margin:0 0 6px}
-  #gateOverlay{background:#f7f4fc;z-index:95}
   #signinOverlay,#bannedOverlay{z-index:96}
-  .gate-screen{width:100%;max-width:430px;margin:0 auto;padding:28px 22px;text-align:center;color:#241536}
-  .gate-screen h1{font-size:34px;margin:0 0 4px;color:#4c1d95}
-  .gate-screen .gate-sub{font-size:16px;color:#5c4a78;margin:0 0 26px}
-  .gate-screen p{line-height:1.6;margin:0 0 12px;font-size:16px}
-  .gate-big-btn{display:block;width:100%;font-size:18px;font-weight:700;padding:16px 20px;border-radius:12px;margin-top:18px}
-  #gateAppealForm{margin-top:16px;text-align:left}
-  #gateAppealForm label{display:block;font-size:13px;font-weight:700;color:#4a3566;margin:12px 0 4px}
-  #gateAppealForm input{width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #cbb8e8;border-radius:10px;font:inherit;background:#fff;color:#241536}
-  #appealMsg{font-size:13.5px;margin-top:10px;min-height:1em}
   .alias-input{width:100%;box-sizing:border-box;padding:10px 12px;font-size:15px;border:1.5px solid rgba(140,140,160,.5);border-radius:10px;background:transparent;color:inherit;margin:0 0 8px}
   /* Suggestions box: the form a signed-in user fills in from
      Settings → Suggestions, and the entries an appointed admin
@@ -5573,8 +5566,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <span class="theme-current" id="accountCurrent">Not signed in</span>
       </div>
       <div id="accountSignedOut">
-        <button type="button" class="btn-google" id="signInBtn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Sign in with Google</button>
-        <p class="theme-note">You&rsquo;re seeing this because you&rsquo;re not signed in. Grapevine is for Wine Rack staff, so signing in is how the app knows you&rsquo;re one of the team — it also lets you love wines and add or edit products, so your loves are yours and your changes carry your name.</p>
+        
+        <p class="theme-note">No account is needed to use Grapevine — browsing, loving wines, adding and editing products, backstock counts, comments and suggestions all work just as you are. The one exception is the Admin area at the bottom of Settings: it asks the app owner to sign in with Google, and only the owner&rsquo;s account opens it.</p>
       </div>
       <div id="accountSignedIn" hidden>
         <p class="account-who">Signed in as <strong id="accountName"></strong><br /><span class="account-email" id="accountEmail"></span></p>
@@ -5594,7 +5587,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       <p class="theme-note" id="likesSetupNote" hidden></p>
     </div>
     <div class="settings-actions" style="margin-top:14px">
-      <button type="button" class="settings-action" id="suggestionsBtn"><span>Suggestions<span class="sa-sub">Leave a comment or suggestion for the moderator, and edit or delete your own — sign-in required</span></span></button>
+      <button type="button" class="settings-action" id="suggestionsBtn"><span>Suggestions<span class="sa-sub">Leave a comment or suggestion for the moderator, and edit or delete your own</span></span></button>
     </div>
 
     <div class="theme-setting" style="margin-top:14px">
@@ -5677,7 +5670,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.174</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.175</span></p>
     <!-- .116: app-only "Check for updates" button beside
          the version line (the Lock rotation row pattern):
          gvEnsureUpdateCheck shows it only when the app's
@@ -5696,7 +5689,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.174</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.175</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -5821,16 +5814,15 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <p class="trivia-final-detail" id="triviaFinalDetail"></p>
         <!-- High Score entry: shown only when this game's score
              makes the shared top 3 places. The congratulation
-             names the place attained. Saving needs a sign-in:
-             signed-in players tap Save and the score is saved
-             under their sign-in name; signed-out players get a
-             sign-in button that holds the score until they are
-             signed in. There is no name field. -->
+             names the place attained. Saving needs no sign-in:
+             the player types their name (remembered on this
+             device) and the score is saved under that name. -->
         <div class="hs-congrats" id="triviaHsCongrats" hidden>
           <p class="hs-congrats-title" id="triviaHsCongratsTitle"></p>
-          <p class="hs-congrats-sub">Your score goes on the shared High Score board under your sign-in name &mdash; everyone who plays sees the same board, and tied scores share the place.</p>
+          <p class="hs-congrats-sub">Your score goes on the shared High Score board under the name you type below &mdash; everyone who plays sees the same board, and tied scores share the place.</p>
+          <label class="hs-name-label" for="triviaHsName">Your name for the board</label>
+          <input type="text" class="hs-name-input" id="triviaHsName" maxlength="60" autocomplete="name" placeholder="Type your name" hidden>
           <button type="button" class="btn-save" id="triviaHsSave" hidden>Save my score</button>
-          <button type="button" class="btn-ghost hs-signin-btn" id="triviaHsSignIn" hidden>Sign in to save your score</button>
           <button type="button" class="btn-ghost" id="triviaHsSkip" hidden>Don&rsquo;t save</button>
           <p class="hs-msg" id="triviaHsMsg" role="status" hidden></p>
           <div class="hs-board-wrap" id="triviaHsBoardWrap" hidden>
@@ -5906,9 +5898,10 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
              appears while the player is signed out. -->
         <div class="hs-congrats" id="guessHsCongrats" hidden>
           <p class="hs-congrats-title" id="guessHsCongratsTitle"></p>
-          <p class="hs-congrats-sub">Your score goes on the shared High Score board under your sign-in name &mdash; everyone who plays sees the same board, and tied scores share the place.</p>
+          <p class="hs-congrats-sub">Your score goes on the shared High Score board under the name you type below &mdash; everyone who plays sees the same board, and tied scores share the place.</p>
+          <label class="hs-name-label" for="guessHsName">Your name for the board</label>
+          <input type="text" class="hs-name-input" id="guessHsName" maxlength="60" autocomplete="name" placeholder="Type your name" hidden>
           <button type="button" class="btn-save" id="guessHsSave" hidden>Save my score</button>
-          <button type="button" class="btn-ghost hs-signin-btn" id="guessHsSignIn" hidden>Sign in to save your score</button>
           <p class="hs-msg" id="guessHsMsg" role="status" hidden></p>
           <div class="hs-board-wrap" id="guessHsBoardWrap" hidden>
             <p class="hs-board-head">High Score board &mdash; top 3</p>
@@ -5981,9 +5974,10 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <p class="trivia-final-detail" id="pairingFinalStreak"></p>
         <div class="hs-congrats" id="pairingHsCongrats" hidden>
           <p class="hs-congrats-title" id="pairingHsCongratsTitle"></p>
-          <p class="hs-congrats-sub">Your score goes on the shared High Score board under your sign-in name &mdash; everyone who plays sees the same board, and tied scores share the place.</p>
+          <p class="hs-congrats-sub">Your score goes on the shared High Score board under the name you type below &mdash; everyone who plays sees the same board, and tied scores share the place.</p>
+          <label class="hs-name-label" for="pairingHsName">Your name for the board</label>
+          <input type="text" class="hs-name-input" id="pairingHsName" maxlength="60" autocomplete="name" placeholder="Type your name" hidden>
           <button type="button" class="btn-save" id="pairingHsSave" hidden>Save my score</button>
-          <button type="button" class="btn-ghost hs-signin-btn" id="pairingHsSignIn" hidden>Sign in to save your score</button>
           <p class="hs-msg" id="pairingHsMsg" role="status" hidden></p>
           <div class="hs-board-wrap" id="pairingHsBoardWrap" hidden>
             <p class="hs-board-head">High Score board &mdash; top 3</p>
@@ -6876,7 +6870,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.174</span>
+      <span class="manual-pill accent">Version 2026.11.04.175</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -6911,12 +6905,12 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <li>Pick your store from the list, or use <span class="manual-ui">Add store</span> to create a new one.</li>
           <li>A brand-new store starts with <strong>no products ticked</strong>. Go to <span class="manual-ui">Settings → Set store products</span> and tick what your store carries.</li>
         </ol>
-        <div class="manual-callout tip"><strong>You need to sign in to use Grapevine</strong>Grapevine is for Wine Rack staff: the app opens on a sign-in screen, and the name on your Google account must match the Wine Rack employee list before anything opens. See §11.</div>
+        <div class="manual-callout tip"><strong>No sign-in needed</strong>Grapevine opens straight into the product list — no account, no sign-in. You can browse, love wines, add and edit products, count backstock, comment and leave suggestions just as you are. The one exception is the Admin area, which asks the app owner to sign in with Google. See §11.</div>
         <h3>The tabs at the top</h3>
         <ul>
           <li><strong>Products</strong> — the wine list, search and filters. This is where you&rsquo;ll spend most of your time.</li>
           <li><strong>Documents</strong> — Loved wines, this manual, Romance tags and support information.</li>
-          <li><strong>Settings</strong> — your account and sign-in, display name, appearance, store settings and the Support Center.</li>
+          <li><strong>Settings</strong> — appearance, store settings, the Support Center, and the Admin area (owner sign-in).</li>
         </ul>
         <h3>Header, at a glance</h3>
         <ul>
@@ -7034,7 +7028,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <h3>Working offline</h3>
         <p>Grapevine itself opens with <strong>no connection at all</strong> once it has been opened on the phone before — the list, search, the Food pairing finder, the games and this manual are all on the device. You can also <strong>add and edit while offline</strong>: every change is saved on the phone the moment you make it, the <strong>Settings</strong> sync line shows how many changes are waiting, and they send themselves to the shared list automatically when a connection comes back — you don&rsquo;t have to redo or resend anything, and you can close the app in between. Changes made offline appear for everyone once they&rsquo;ve synced. Signing in needs a connection, and a change tied to your account (a love, a comment) only sends while you&rsquo;re signed in as yourself. (Added in Version 2026.11.04.27; Version 2026.11.04.28 fixed offline loves being blocked by a wrong &ldquo;not set up&rdquo; message — offline, the heart now queues your love like any other change.)</p>
         <h3>Adding a store</h3>
-        <p>Adding a store needs you <strong>signed in</strong> — if you&rsquo;re not, the app asks you to sign in first, and no store is created until you do. Choosing a store that&rsquo;s already on the list works signed out.</p>
+        <p>Adding a store works for everyone — no sign-in is asked for. Choosing a store that&rsquo;s already on the list works the same way.</p>
         <ol>
           <li>Choose <span class="manual-ui">Add store</span> — either in the first-visit popup or in Settings.</li>
           <li>Enter the store number and choose a <strong>store type</strong>: Loblaws, Sobeys, Foodland, or Non-boutique.</li>
@@ -7093,7 +7087,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <details class="manual-sec" id="manual-editing" data-title="Adding and editing products">
       <summary><span class="manual-sec-num">8</span><span class="manual-sec-title"><strong>Adding &amp; editing products</strong><small>The three-dots menu, unavailable, cooler and plano</small></span><span class="manual-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
       <div class="manual-sec-body">
-        <p>Editing is locked behind <strong>sign-in</strong> — if you&rsquo;re signed out, you can browse everything but change nothing. Every change is recorded in the change history with your name (§13).</p>
+        <p>Editing is open to everyone — no sign-in. Every change is recorded in the change history with the name saved on this device (§13).</p>
         <h3>The three-dots menu</h3>
         <p>Tap the <strong>⋮ menu</strong> in a card&rsquo;s top-right corner for:</p>
         <ul>
@@ -7158,28 +7152,32 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </details>
 
     <!-- 11 -->
-    <details class="manual-sec" id="manual-settings-account" data-title="Settings, sign-in and display name">
-      <summary><span class="manual-sec-num">11</span><span class="manual-sec-title"><strong>Settings &amp; your account</strong><small>Google sign-in, display name, appearance</small></span><span class="manual-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+    <details class="manual-sec" id="manual-settings-account" data-title="Settings and your name">
+      <summary><span class="manual-sec-num">11</span><span class="manual-sec-title"><strong>Settings &amp; your account</strong><small>No sign-in to use the app, the Admin sign-in, appearance</small></span><span class="manual-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
       <div class="manual-sec-body">
-        <p>Settings opens with your <strong>account status first</strong> — either the account you&rsquo;re signed in with, or that you&rsquo;re not signed in.</p>
-        <h3>Signing in with Google</h3>
+        <p>Settings opens with your <strong>account status first</strong> — since Version 2026.11.04.175 that status is simple: nobody needs an account to use Grapevine.</p>
+        <h3>No sign-in to use the app</h3>
+        <p>Grapevine opens straight into the product list — no sign-in screen, no account. Browsing, loving wines, adding and editing products, counting backstock, leaving comments and suggestions: everything works just as you are. Your loves, comments, suggestions and changes are kept under the name saved on this device (the name you type when you save a game score — see §15) and an id stored on the device, so on that device you can edit or delete your own entries. Until you set a name, your entries show as &ldquo;Guest&rdquo;.</p>
+        <h3>The one sign-in: the Admin area</h3>
+        <p>The Admin area at the bottom of Settings is the only locked part of the app, and the key is the app owner&rsquo;s Google account:</p>
         <ol>
-          <li>In Settings → Account, tap the centred <span class="manual-ui">Sign in with Google</span> button.</li>
-          <li>Complete the Google sign-in. You&rsquo;ll be returned to the app, signed in.</li>
-          <li>If you&rsquo;re already signed into Google on the phone, Google may skip its login screen entirely — that&rsquo;s normal.</li>
-          <li><strong>You stay signed in</strong> — closing the app, restarting the phone or coming back days later keeps you signed in, until you tap <span class="manual-ui">Sign out</span> yourself. (In the app this was fixed in Version 2026.11.04.42: sign-in used to be handed off to the phone&rsquo;s browser, so the session landed there instead of in the app and the app looked signed out when you came back to it; sign-in now stays inside the app and the session is stored in the app. Version 2026.11.04.43 adds a “Taking you to Google…” screen so the app no longer flashes the main screen while Google loads, and asks Google for its one-tap account picker when it already knows you. One limit is Google&rsquo;s, not the app&rsquo;s: the app&rsquo;s web view cannot see the Google account you are signed into in Chrome or on the phone itself, so the first sign-in inside the app asks for your Google password once — after that it is remembered. In the app, Version 2026.11.04.45 hands sign-in to Chrome on the phone (Version 2026.11.04.46 smooths the return trip): because you are already signed into Google there, Chrome shows its one-tap account picker — no password typed — and a “Return to Grapevine” button then brings you back into the app, signed in.)</li>
+          <li>Tap <span class="manual-ui">Admin</span> in Settings. If you&rsquo;re not signed in, the app offers <span class="manual-ui">Sign in with Google</span>.</li>
+          <li>Sign in with the owner&rsquo;s Google account and the Admin area opens. Any other Google account gets a plain refusal — <em>The Admin area is restricted to approved admins only.</em> — and gains nothing anywhere else in the app either.</li>
+          <li>Signing out (Settings → Account → <span class="manual-ui">Sign out</span>) locks the Admin area again.</li>
         </ol>
-        <p><strong>Who can get in (from Version 2026.11.04.159):</strong> The app opens on its own sign-in screen &mdash; a screen of its own, with nothing of the app behind it, headed &ldquo;For current Wine Rack staff only.&rdquo; &mdash; and a session that ends while the app is open returns to that same screen. Grapevine is for Wine Rack staff only. When the app opens, it asks you to sign in with Google, and the name on your Google account is checked against the Wine Rack employee list. If the name matches, you&rsquo;re in. If it doesn&rsquo;t &mdash; for example, your Google account uses a different name than the one your store knows you by &mdash; the app shows a <strong>Not authorised</strong> screen instead of the list, with a <strong>Request access</strong> button: tap it, fill in your first and last name, your store number and your Wine Rack email, and the request goes to the admins, who approve or deny it in the Admin area (<span class="manual-ui">Admin &rarr; Access Requests</span>) &mdash; approving adds you straight away, and admins see a notice in the app while a request is waiting. The check is on your Google account name, not on a display name you set in the app. Once you&rsquo;ve been let in on a phone, the app remembers it, so it still opens with no connection.</p>
-        <p><strong>Names don&rsquo;t have to match letter for letter:</strong> common short forms are treated as the same name (Mike for Michael, Dave for David, Jennie for Jennifer, Sandy for Sandra), accents and hyphens don&rsquo;t matter, and a compound surname matches on either part (Taryn Lutz matches Taryn Guenter-Lutz). For any spelling the automatic matching still misses, an appointed admin can add a <strong>name alias</strong> in the Admin area &mdash; the name on the person&rsquo;s Google account, matched to their name on the employee list &mdash; and it takes effect straight away, with no app update.</p>
-        <div class="manual-callout tip"><strong>Why sign in at all?</strong>“You&rsquo;re seeing this because you&rsquo;re not signed in. Grapevine is for Wine Rack staff, so signing in is how the app knows you&rsquo;re one of the team — it also lets you love wines and add or edit products, so your loves are yours and your changes carry your name.”</div>
-        <h3>Display name</h3>
-        <p>Don&rsquo;t want to appear under your Google account name? Set your own:</p>
+        <h3>Your name on this device</h3>
         <ul>
-          <li>In Settings → Account, enter a <strong>display name</strong> (up to 60 characters) and save. You can change it any time.</li>
+          <li>The name you type when saving a game score (§15) is remembered on this device and used for your comments, suggestions and change-history entries made on that device.</li>
+          <li>It&rsquo;s <strong>yours only</strong> — it never changes anyone else&rsquo;s name, and it lives on this device only.</li>
+          <li>If the app owner is signed in, their display name (below) is used instead.</li>
+        </ul>
+        <h3>Display name (owner account)</h3>
+        <p>When the owner is signed in, they can replace the name their Google account carries with a custom display name:</p>
+        <ul>
+          <li>In Settings → Account, enter a <strong>display name</strong> (up to 60 characters) and save. It can be changed any time.</li>
           <li>It&rsquo;s <strong>yours only</strong> — it never changes anyone else&rsquo;s name.</li>
-          <li>Your display name is used <strong>everywhere your name appears</strong>: the Account block, change history, wine comments, suggestions, and the Admin signed-in users list — including renaming your older entries.</li>
-          <li>Clear it with <span class="manual-ui">Use my Google name instead</span> to go back to your Google profile name.</li>
-          <li>Once set, it syncs across your devices.</li>
+          <li>The display name is used <strong>everywhere the owner&rsquo;s name appears</strong>: the Account block, change history, wine comments, suggestions, and the Admin signed-in users list — including renaming older entries.</li>
+          <li>Clear it with <span class="manual-ui">Use my Google name instead</span> to go back to the Google profile name.</li>
         </ul>
         <h3>Appearance</h3>
         <ul>
@@ -7247,7 +7245,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <li>Only the <strong>app owner</strong> can make or remove admins.</li>
           <li>The <strong>app owner</strong> can never be banned, and nobody can ban themselves.</li>
           <li>Making/removing an admin and banning/unbanning are all <strong>logged</strong>.</li>
-          <li>A banned user is signed out with a clear <strong>“Account blocked”</strong> notice. They cannot use the app at all &mdash; and since Version 2026.11.04.159 the app requires sign-in to open, so a blocked account gets no further than the sign-in screen. The check runs at sign-in and on the app&rsquo;s regular 30-second check while it&rsquo;s open.</li>
+          <li>The blocklist is kept as a record in the Admin area. Since Version 2026.11.04.175 the app uses no accounts to open or edit, so a block no longer stops anyone using the app.</li>
         </ul>
         <h3>Change history</h3>
         <ul>
@@ -7295,9 +7293,9 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <h3>A change didn&rsquo;t appear in Change history</h3>
         <p>This was a database fault, fixed in version 2026.11.03.15 — edits saved fine but no history entry was recorded, on any wine, so Change history showed “No changes recorded yet”. Changes made from version 2026.11.03.15 on are recorded again. If a new change still doesn&rsquo;t appear: open Change history from Admin, tap <span class="manual-ui">Refresh</span> in that view, and if it persists, tell Michael which wine and when. It is not your connection.</p>
         <h3>Sign-in doesn&rsquo;t bring me back to the app</h3>
-        <p>Sign-in returns you to wherever the app is served from, and the live app address must be allowed in the sign-in settings. If Google sign-in strands you elsewhere, open the live app in a <strong>fresh tab</strong> and sign in there.</p>
+        <p>The Admin sign-in returns you to wherever the app is served from, and the live app address must be allowed in the sign-in settings. If Google sign-in strands you elsewhere, open the live app in a <strong>fresh tab</strong> and sign in there.</p>
         <h3>The store popup keeps appearing</h3>
-        <p>On a fresh open the sign-in screen comes first (see §11); once you&rsquo;re in, the “Which store are you at?” popup asks. Pick your store from the list (don&rsquo;t just close it) so the app knows which list to show you.</p>
+        <p>On a fresh open the app goes straight to the list; the “Which store are you at?” popup asks which store you&rsquo;re at. Pick your store from the list (don&rsquo;t just close it) so the app knows which list to show you.</p>
         <h3>A wine shows one more product than expected</h3>
         <p>Check the count line under Search (<em>Showing X of X products</em>). If the total has crept up, a duplicate or an extra product may have been added to the shared list — search the brand to find it and let Michael know rather than adding another copy.</p>
         <h3>Scanner opens but doesn&rsquo;t recognise anything</h3>
@@ -7330,20 +7328,20 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         </ul>
         <p>The questions are <strong>general wine knowledge</strong> — grapes, regions, styles, serving and wine terms from all over the wine world. They are not about any one store and not drawn from any store&rsquo;s list. The question bank is far bigger than anyone can finish in a minute, the questions are shuffled every run with no repeats, so the timer always ends the game — you can never run out of questions. From Version 2026.11.04.154 the bank holds 239 questions — 100 added in that version, each one checked against the originals so no fact is asked twice. Your score for a single game lives only in that session — the shared exception is the High Score board below.</p>
         <h3>High Score board</h3>
-        <p>Trivia is a social game, so its high scores are <strong>shared</strong> — one board for everyone who plays, not just the scores on your own phone. The board shows the <strong>top 3 players and what they scored</strong>, best first, and it lives <strong>only on the game&rsquo;s own start page</strong>, under the Start button — open Wine Trivia to see who you have to beat before you play. There is no separate High Score button. <strong>One spot per player:</strong> each player appears at most once, with their best score — a new score only replaces your own spot if it beats your best, and a lower score leaves your best standing. From Version 2026.11.04.113, tied scores share a place on the board, and saving a score needs a sign-in — the score is saved under your sign-in name and there is no name to type.</p>
+        <p>Trivia is a social game, so its high scores are <strong>shared</strong> — one board for everyone who plays, not just the scores on your own phone. The board shows the <strong>top 3 players and what they scored</strong>, best first, and it lives <strong>only on the game&rsquo;s own start page</strong>, under the Start button — open Wine Trivia to see who you have to beat before you play. There is no separate High Score button. <strong>One spot per player:</strong> each player appears at most once, with their best score — a new score only replaces your own spot if it beats your best, and a lower score leaves your best standing. From Version 2026.11.04.113, tied scores share a place on the board. Saving a score needs no sign-in (Version 2026.11.04.175): you type your name on the end screen and the score is saved under that name — the app remembers the name on this device and fills it in next time.</p>
         <ul>
           <li>When a game ends, if your score makes the <strong>top 3</strong>, the end screen congratulates you and tells you the <strong>place you attained</strong> — for example, &ldquo;Congratulations! You made #3 on the High Score board!&rdquo;</li>
-          <li>Playing needs no sign-in, but <strong>saving a score does</strong> — there is no name to type. If you&rsquo;re signed in, tap <span class="manual-ui">Save my score</span> and the score goes on the board under your sign-in name. If you&rsquo;re not signed in, tap <span class="manual-ui">Sign in to save your score</span> instead (shown only while you&rsquo;re signed out): your score is held while you sign in with Google and saved under your own name when you come back. If you&rsquo;d rather not be on the board at all, tap <span class="manual-ui">Don&rsquo;t save</span> instead (from Version 2026.11.04.165) &mdash; the score is simply never entered.</li>
-          <li><strong>Removing your own score:</strong> when you&rsquo;re signed in, your own entry on any of the three boards (Wine Trivia, Guess the Wine and Pairing Quiz) shows a small <strong>&#10005;</strong> button &mdash; tap it, then tap <span class="manual-ui">Sure?</span> to delete your score from the board. The button only appears on entries whose name matches your sign-in name, so nobody can remove anyone else&rsquo;s score.</li>
+          <li>Playing needs no sign-in, and neither does <strong>saving a score</strong>. If your score makes the board, type your name and tap <span class="manual-ui">Save my score</span> — the score goes on the board under that name, and the name is remembered on this device for next time. If you&rsquo;d rather not be on the board at all, tap <span class="manual-ui">Don&rsquo;t save</span> instead (from Version 2026.11.04.165) &mdash; the score is simply never entered.</li>
+          <li><strong>Removing your own score:</strong> your own entry on any of the three boards (Wine Trivia, Guess the Wine and Pairing Quiz) shows a small <strong>&#10005;</strong> button &mdash; tap it, then tap <span class="manual-ui">Sure?</span> to delete your score from the board. The button only appears on entries whose name matches the name saved on this device, so nobody can remove anyone else&rsquo;s score.</li>
           <li><strong>Ties share the place:</strong> if several players get the same score, they are all shown tied at that place — five players on 13 are all tied for second, say — and when a higher score comes in, the whole tied group moves down together. The board shows the top 3 places, however many players are tied at each one.</li>
           <li>The board is stored in the shared list (the <span class="manual-ui">trivia_high_scores</span> table). Until that table has been created, the board simply shows that high scores are coming soon or that no scores are on it yet — and the game itself plays exactly the same either way.</li>
         </ul>
         <h3>Guess the Wine</h3>
-        <p>Open <span class="manual-ui">Settings → Games &amp; Contests</span> and tap <span class="manual-ui">Guess the Wine</span>. Each round shows one wine&rsquo;s <strong>tasting notes</strong>, with its sweetness and style as hints, and four bottles to choose from — no timer, so take time to read properly. The wines come from the whole Wine Rack list, and only wines whose notes don&rsquo;t name the brand or product can be the answer (that would give it away). Tick <span class="manual-ui">Current store selection only</span> on the start page to play only with the wines the store you&rsquo;re viewing carries. The Start button shows how many rounds the game can actually field in the mode in effect. <strong>CVQA bottles</strong> are in the game only while the <span class="manual-ui">Include CVQA</span> box on the start page is ticked — it is ticked by default. Untick it to leave them out entirely, because not every store carries them (see Select CVQA in Admin above). Correct answers ding and go green; wrong answers buzz, go red, and show the right bottle. The game has a <strong>shared High Score board</strong> (top 3, one spot per player, best score only) on its start page, like Wine Trivia&rsquo;s: when a game ends, a score that makes the board is saved under your sign-in name with <span class="manual-ui">Save my score</span> — saving needs a sign-in, so if you&rsquo;re signed out you get <span class="manual-ui">Sign in to save your score</span> instead, which holds the score and saves it under your own name when you come back from Google sign-in. The board is stored in the shared list (the <span class="manual-ui">guess_high_scores</span> table), which was created in Supabase on Nov 7, 2026 &mdash; scores now save and show for everyone.</p>
+        <p>Open <span class="manual-ui">Settings → Games &amp; Contests</span> and tap <span class="manual-ui">Guess the Wine</span>. Each round shows one wine&rsquo;s <strong>tasting notes</strong>, with its sweetness and style as hints, and four bottles to choose from — no timer, so take time to read properly. The wines come from the whole Wine Rack list, and only wines whose notes don&rsquo;t name the brand or product can be the answer (that would give it away). Tick <span class="manual-ui">Current store selection only</span> on the start page to play only with the wines the store you&rsquo;re viewing carries. The Start button shows how many rounds the game can actually field in the mode in effect. <strong>CVQA bottles</strong> are in the game only while the <span class="manual-ui">Include CVQA</span> box on the start page is ticked — it is ticked by default. Untick it to leave them out entirely, because not every store carries them (see Select CVQA in Admin above). Correct answers ding and go green; wrong answers buzz, go red, and show the right bottle. The game has a <strong>shared High Score board</strong> (top 3, one spot per player, best score only) on its start page, like Wine Trivia&rsquo;s: when a game ends, a score that makes the board is saved under the name you type, with <span class="manual-ui">Save my score</span> — no sign-in (Version 2026.11.04.175), and the name is remembered on this device. The board is stored in the shared list (the <span class="manual-ui">guess_high_scores</span> table), which was created in Supabase on Nov 7, 2026 &mdash; scores now save and show for everyone.</p>
         <p>Typing <span class="manual-ui">cvqa</span> in the main search lists the CVQA bottles.</p>
         <p>The start page also has an <span class="manual-ui">Include CVQA</span> checkbox, ticked by default. Untick it before starting and no CVQA bottle appears in that game — neither as the answer nor as a wrong choice. Play again keeps the setting you last chose.</p>
         <h3>Pairing Quiz</h3>
-        <p>Open <span class="manual-ui">Settings → Games &amp; Contests</span> and tap <span class="manual-ui">Pairing Quiz</span>. Each round shows a <strong>dish</strong> and <strong>four of this store&rsquo;s wines</strong> &mdash; pick the one that pairs best — no timer, so take time to think. Every answer explains itself: get it right and the explanation says why that wine pairs best; get it wrong and it says why the wine you picked was wrong and why the right one was right. Right answers in a row build a <strong>hot streak</strong>, shown while you play &mdash; one wrong answer resets it to zero, and your best streak of the session is shown at the end. The game has a <strong>shared High Score board</strong> (top 3, one spot per player, best score only), like Wine Trivia&rsquo;s, and each entry shows the best streak of that run too. A score that makes the board is saved under your sign-in name with <span class="manual-ui">Save my score</span> — saving needs a sign-in, so if you&rsquo;re signed out, <span class="manual-ui">Sign in to save your score</span> (shown only while signed out) holds the score and saves it under your own name when you come back from Google sign-in. The board is stored in the shared list (the <span class="manual-ui">pairing_high_scores</span> table), which was created in Supabase on Nov 7, 2026 &mdash; scores now save and show for everyone. A question only plays in a store that carries all four of its wines, so the rounds differ from store to store. (Fixed in Version 2026.11.04.21: tapping Pairing Quiz used to open the Food pairing finder instead of the quiz &mdash; the two shared a panel name. They now open separately.) From Version 2026.11.04.110 the quiz has <strong>28 dishes</strong> &mdash; eight new ones are built from the core wines most stores carry, so smaller stores can field a game too. The <span class="manual-ui">Start</span> button shows how many rounds this store can actually field (up to 10); if a store still can&rsquo;t field four rounds, the button greys out and the reason is shown on the start page straight away, instead of after a tap that goes nowhere.</p>
+        <p>Open <span class="manual-ui">Settings → Games &amp; Contests</span> and tap <span class="manual-ui">Pairing Quiz</span>. Each round shows a <strong>dish</strong> and <strong>four of this store&rsquo;s wines</strong> &mdash; pick the one that pairs best — no timer, so take time to think. Every answer explains itself: get it right and the explanation says why that wine pairs best; get it wrong and it says why the wine you picked was wrong and why the right one was right. Right answers in a row build a <strong>hot streak</strong>, shown while you play &mdash; one wrong answer resets it to zero, and your best streak of the session is shown at the end. The game has a <strong>shared High Score board</strong> (top 3, one spot per player, best score only), like Wine Trivia&rsquo;s, and each entry shows the best streak of that run too. A score that makes the board is saved under the name you type, with <span class="manual-ui">Save my score</span> — no sign-in (Version 2026.11.04.175), and the name is remembered on this device. The board is stored in the shared list (the <span class="manual-ui">pairing_high_scores</span> table), which was created in Supabase on Nov 7, 2026 &mdash; scores now save and show for everyone. A question only plays in a store that carries all four of its wines, so the rounds differ from store to store. (Fixed in Version 2026.11.04.21: tapping Pairing Quiz used to open the Food pairing finder instead of the quiz &mdash; the two shared a panel name. They now open separately.) From Version 2026.11.04.110 the quiz has <strong>28 dishes</strong> &mdash; eight new ones are built from the core wines most stores carry, so smaller stores can field a game too. The <span class="manual-ui">Start</span> button shows how many rounds this store can actually field (up to 10); if a store still can&rsquo;t field four rounds, the button greys out and the reason is shown on the start page straight away, instead of after a tap that goes nowhere.</p>
         <h3>Wine Rack Contests</h3>
         <p>Also in the same tab is <span class="manual-ui">Wine Rack Contests</span>. From Version 2026.11.04.142 it shows the Wine Rack contest running now, instead of the old Coming soon placeholder. Tap it to open the details in place: the current contest is the <strong>Uncork the Holiday Challenge</strong>, a staff store sales challenge with two rounds &mdash; November (over) and December (live), each month starting fresh. A store qualifies by reaching 100% or more of its monthly wine-only 9L target and meeting the premium-penetration requirement, and stores are ranked across the division by percentage of target achieved. In December the top 65 qualifying stores each win $250 for the Store Manager plus a $500 team pool for the store&rsquo;s Wine Merchants and Team Leads, shared based on hours worked (in November it was the top 40 stores and $200 for the Store Manager, with the same $500 team pool). On results: November&rsquo;s round finished Nov 30 &mdash; mid-November the division sat at about 77% of its November wine-volume goal, many stores didn&rsquo;t reach their November targets, and no November winners had been announced by email as of Dec 5, 2026; December winners come after the round closes Dec 31, 2026. The results shown in this section are read from the shared list each time the section opens, so they can be kept current in the background without a new version &mdash; the contest rules and prizes are the fixed part. The entry is information only &mdash; it does not submit or save anything.</p>
         <p>The section also carries the <strong>Sandbanks 25th Anniversary Getaway Contest</strong>, an Arterra-wide staff contest &mdash; the staff finale of the Sandbanks 25th Anniversary program (the customer version already wrapped: 25 getaways given away, from 63,000+ entries). Post a favourite Sandbanks memory &mdash; at the winery or with a bottle of Sandbanks &mdash; to Life at Arterra on Speakeasy with #Sandbanks25 by <strong>December 7, 2026</strong> for a chance at the $1,400 Prince Edward County getaway package: a two-night stay at The Lakeside for the winner plus a guest, a wine tasting at Sandbanks Winery, and a gift basket from the Sandbanks Winery team (stay valid on regular weekends and weeknights until October 31, 2027, excluding summer long weekends; transportation not included). The winner is announced by December 11, 2026.</p>
@@ -7438,7 +7436,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <p>From Version 2026.11.04.119, inventory counting follows the store you have selected: whatever store is showing when you scan is the store whose backstock the count is saved to, and each store&rsquo;s counts stay separate. The Save review names the store before anything is saved &mdash; for example, &ldquo;Would you like to add this to Store 68&rsquo;s stock list?&rdquo; &mdash; so a count can never land in the wrong store by accident. Every Save is also written to the <span class="manual-ui">Inventory Count History</span>: the button with that name sits at the bottom of the <span class="manual-ui">Backstock list</span>, beside <span class="manual-ui">Clear Inventory Count</span>, and shows the current store&rsquo;s saved counts, newest first. Each Save stays together as one group &mdash; the date and time it was saved, who saved it, and every item in it with the number of cases added or removed.</p>
         <p>From Version 2026.11.04.120, the backstock counts for the store you have selected load from the shared list: count cases at a store and they show up for that store &mdash; in the <span class="manual-ui">Backstock list</span>, on each product&rsquo;s <span class="manual-ui">Backstock</span> line, and in <span class="manual-ui">Order recommendations</span> &mdash; on your phone and on a coworker&rsquo;s phone alike. The Inventory scanner screen also shows the store it is counting for at the top, beside the word Inventory, so you can see where a count will go before you start.</p>
         <p>From Version 2026.11.04.121, <span class="manual-ui">Clear Inventory Count</span> also removes the store&rsquo;s count from the shared list right away: slide to confirm and the <span class="manual-ui">Backstock list</span> empties on the spot, the product <span class="manual-ui">Backstock</span> lines disappear, and the cleared count does not come back. Only the store you are on is cleared &mdash; every other store keeps its own count.</p>
-        <p>From Version 2026.11.04.122, a count you save with the scanner shows up as soon as you are back in the app &mdash; on the product&rsquo;s <span class="manual-ui">Backstock</span> line, in the <span class="manual-ui">Backstock list</span> and in the order recommendations &mdash; with no need to restart the app or switch stores. The counts for the store you have selected refresh whenever you return to the app and whenever you open the <span class="manual-ui">Backstock list</span>. Scanner saves now record the signed-in person&rsquo;s name in the count history.</p>
+        <p>From Version 2026.11.04.122, a count you save with the scanner shows up as soon as you are back in the app &mdash; on the product&rsquo;s <span class="manual-ui">Backstock</span> line, in the <span class="manual-ui">Backstock list</span> and in the order recommendations &mdash; with no need to restart the app or switch stores. The counts for the store you have selected refresh whenever you return to the app and whenever you open the <span class="manual-ui">Backstock list</span>. Scanner saves now record the name saved on this device in the count history.</p>
         <p>From Version 2026.11.04.123, the app also reads the counts saved on this device for the store you have selected, alongside the shared list &mdash; so a count you have just scanned in shows on the product, in the <span class="manual-ui">Backstock list</span> and in the order recommendations straight away, even before it has synced. Clearing a store&rsquo;s count clears it from this device as well.</p>
         <p>From Version 2026.11.04.124, every item in the order recommendations shows its JDE code under its name, including the few wines whose Grapevine product code is not the JDE number &mdash; for example, Inniskillin Sauvignon Blanc 750mL now shows JDE 80023908.</p>
         <p>From Version 2026.11.04.173, counting a product in <strong>Inventory</strong> mode adds it to the store&rsquo;s assortment when it isn&rsquo;t there yet. If you scan and save a count for a product the selected store doesn&rsquo;t carry in Grapevine, the product joins <strong>that store&rsquo;s</strong> list as part of the same Save &mdash; the count is kept, and the product shows in the store&rsquo;s list, its <span class="manual-ui">Backstock list</span> and (where they apply) its order recommendations. It is added only to the store you counted at, never to any other store, and nothing is added while <strong>All</strong> is selected &mdash; Inventory counting belongs to one store at a time, so All can&rsquo;t be counted under anyway. No extra step or prompt: it happens as part of the Save you already make.</p>
@@ -7457,7 +7455,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.174</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.175</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -7793,64 +7791,22 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   </div>
 </div>
 
-<!-- Sign-in prompt: shown when a signed-out user taps a heart,
-     Edit, Add product, or a scan's "Add as a new product". Browsing
-     never triggers it — only likes and edits/adds do. -->
-<!-- Employee sign-in screen (.159; restyled as a dedicated
-     full screen in .161): Grapevine is for Wine Rack staff
-     only. This screen is the first thing the app shows — it
-     covers everything, with no app content behind it — until
-     the visitor is signed in with Google and the name on the
-     Google account matches the shared employee list. It sits
-     before the other overlays in the page so the sign-in
-     prompt, the sign-in veil and the blocked notice all paint
-     above it. -->
-<div class="editor-overlay" id="gateOverlay" hidden>
-  <div class="gate-screen" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-    <h1 id="gateTitle">Grapevine</h1>
-    <p class="gate-sub">For current Wine Rack staff only.</p>
-    <div id="gateChecking">
-      <p>Checking your sign-in&hellip;</p>
-    </div>
-    <div id="gateSignin" hidden>
-      <p>Sign in with Google to use Grapevine.</p>
-      <button type="button" class="btn-save gate-big-btn" id="gateSignInBtn">Sign in with Google</button>
-    </div>
-    <div id="gateDenied" hidden>
-      <p id="gateDeniedMsg"></p>
-      <p>If this is a mistake</p>
-      <button type="button" class="btn-save gate-big-btn" id="gateAppealBtn">Request access</button>
-      <div id="gateAppealForm" hidden>
-        <label for="appealFirst">First name</label>
-        <input type="text" id="appealFirst" autocomplete="given-name">
-        <label for="appealLast">Last name</label>
-        <input type="text" id="appealLast" autocomplete="family-name">
-        <label for="appealStore">Store number</label>
-        <input type="text" id="appealStore" inputmode="numeric" autocomplete="off">
-        <label for="appealEmail">Wine Rack email</label>
-        <input type="email" id="appealEmail" autocomplete="email">
-        <button type="button" class="btn-save gate-big-btn" id="appealSubmit">Send request</button>
-        <p id="appealMsg" role="status"></p>
-      </div>
-      <p id="appealDone" hidden>Request sent. An admin will review it &mdash; once it&rsquo;s approved, sign in again and you&rsquo;ll get straight in.</p>
-      <button type="button" class="btn-ghost gate-big-btn" id="gateSignOutBtn">Sign out</button>
-    </div>
-    <div id="gateError" hidden>
-      <p>Grapevine couldn&rsquo;t check the employee list just now.</p>
-      <p>Check your connection and try again. If you&rsquo;ve been let in on this phone before, reopening the app once you have a connection is enough.</p>
-      <button type="button" class="btn-save gate-big-btn" id="gateRetryBtn">Try again</button>
-    </div>
-  </div>
-</div>
+<!-- Sign-in prompt: since .175 it is shown only at the Admin
+     door — tapping Admin while signed out offers the owner's
+     Google sign-in. Nothing else in the app asks for one. -->
+<!-- .175: the employee sign-in screen (the .159 gate) is
+     gone — the app opens straight into the product list for
+     everyone, and nothing asks for a sign-in except the
+     Admin area. The gate's data tables are untouched. -->
 
 <div class="editor-overlay" id="signinOverlay" hidden>
   <div class="editor-panel signin-panel" role="dialog" aria-modal="true" aria-labelledby="signinTitle">
     <div class="editor-head">
-      <h2 id="signinTitle">Sign in first</h2>
+      <h2 id="signinTitle">Admin sign-in</h2>
       <button type="button" class="editor-x" id="signinClose" aria-label="Close sign-in prompt">×</button>
     </div>
     <p id="signinMsg">Sign in with Google to continue.</p>
-    <p>Loves are saved to your account, and changes are tagged with your name so the team can see who loved and changed what. Sign-in is required to use this app.</p>
+    <p>The Admin area is the one place in Grapevine that asks for a sign-in, and only the app owner&rsquo;s Google account opens it. Everything else in the app works without an account.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="signinCancel">Not now</button>
       <button type="button" class="btn-save" id="signinGo">Sign in with Google</button>
@@ -7887,7 +7843,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       <h2 id="suggestTitle">Suggestions</h2>
       <button type="button" class="editor-x" id="suggestClose" aria-label="Close suggestions">×</button>
     </div>
-    <p class="suggest-intro">Leave a comment or suggestion for the moderator. It&rsquo;s sent with your name and email. Only you, the moderator and appointed admins can read your suggestions &mdash; yours are listed under the form, where you can edit or delete them, and see when one has been acted upon or replied to.</p>
+    <p class="suggest-intro">Leave a comment or suggestion for the moderator. It&rsquo;s sent with the name saved on this device. Only you, the moderator and appointed admins can read your suggestions &mdash; yours are listed under the form, where you can edit or delete them, and see when one has been acted upon or replied to.</p>
     <p class="suggest-thanks" id="suggestThanks" role="status" hidden></p>
     <div class="efield wide">
       <label for="suggestText">Your comment or suggestion</label>
@@ -13260,9 +13216,21 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   var triviaHsBoardWrapEl = document.getElementById('triviaHsBoardWrap');
   var triviaHsBoardEl = document.getElementById('triviaHsBoard');
   var triviaHsNoteEl = document.getElementById('triviaHsNote');
-  var triviaHsSignInEl = document.getElementById('triviaHsSignIn');
+  var triviaHsNameEl = document.getElementById('triviaHsName');
   var triviaHsSkipEl = document.getElementById('triviaHsSkip');
 
+  /* ---------- The name on the game boards (.175) ----------
+     Scores are saved under a name the player types on the
+     end screen — no account, no sign-in. The name is
+     remembered on this device (one name for all three
+     games) and filled in next time. */
+  var PLAYER_NAME_KEY = 'wr-player-name';
+  function playerNameStored(){
+    try{ return cleanDisplayName(localStorage.getItem(PLAYER_NAME_KEY) || ''); }catch(e){ return ''; }
+  }
+  function playerNameRemember(name){
+    try{ if(name) localStorage.setItem(PLAYER_NAME_KEY, name); }catch(e){}
+  }
   /* One spot per player: a player name (case-insensitive, trimmed)
      appears at most once on the board, with their best score — a
      player can never hold #1, #2 and #3 at the same time. The
@@ -13363,16 +13331,14 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     });
   }
   /* Delete your own high score (Version 2026.11.04.107, Michael):
-     a signed-in player gets a small \u2715 on any board row whose
-     name matches their sign-in name \u2014 all three games. First
-     tap arms it (\u201cSure?\u201d), second tap deletes the row
-     from the shared table and refreshes that game\u2019s boards.
-     Signed-out players and other people\u2019s rows get no button:
-     a score only counts as yours when its name matches your
-     sign-in. */
+     a player gets a small \u2715 on any board row whose name
+     matches the name saved on this device \u2014 all three games.
+     First tap arms it (\u201cSure?\u201d), second tap deletes the
+     row from the shared table and refreshes that game\u2019s
+     boards. Other people\u2019s rows get no button: a score only
+     counts as yours when its name matches your saved name. */
   function hsOwnRow(r){
-    if(!authUser) return false;
-    var mine = hsPlayerKey(authDisplayName());
+    var mine = hsPlayerKey(boardName());
     return !!mine && hsPlayerKey(r.player_name) === mine;
   }
   function hsMakeDeleteBtn(table, r, refresh){
@@ -13468,7 +13434,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     triviaHsCongratsEl.hidden = true;
     triviaHsNoteEl.hidden = true;
     triviaHsBoardWrapEl.hidden = true;
-    if(triviaHsSignInEl) triviaHsSignInEl.hidden = true;
+    if(triviaHsNameEl) triviaHsNameEl.hidden = true;
     triviaHsSaveEl.disabled = false;
     if(triviaHsSaveEl) triviaHsSaveEl.hidden = true;
     if(triviaHsSkipEl) triviaHsSkipEl.hidden = true;
@@ -13486,21 +13452,21 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         return;
       }
       if(!hsQualifies(finalScore, rows)) return;
-      if(authUser){
+      var ownName = boardName();
+      if(ownName){
         var own = null;
-        for(var oi = 0; oi < rows.length; oi++){ if(hsPlayerKey(rows[oi].player_name) === hsPlayerKey(authDisplayName())){ own = rows[oi]; break; } }
+        for(var oi = 0; oi < rows.length; oi++){ if(hsPlayerKey(rows[oi].player_name) === hsPlayerKey(ownName)){ own = rows[oi]; break; } }
         if(own && own.score >= finalScore) return;
       }
       var place = hsPlaceFor(finalScore, rows);
       triviaHsTitleEl.textContent = 'Congratulations! You made #' + place + ' on the High Score board!';
       triviaHsCongratsEl.hidden = false;
-      /* Saving needs a sign-in (Version 2026.11.04.113): signed-in
-         players get the Save button, which saves under their
-         sign-in name — there is no name to type. Signed-out
-         players get the sign-in button instead, which holds the
-         score and saves it under their name after sign-in. */
-      if(triviaHsSaveEl) triviaHsSaveEl.hidden = !authUser;
-      if(triviaHsSignInEl) triviaHsSignInEl.hidden = !!authUser;
+      /* Saving needs no sign-in (.175): the player types their
+         name — the field is filled in with the name this device
+         remembers — and Save puts the score on the board
+         under that name. */
+      if(triviaHsNameEl){ triviaHsNameEl.value = playerNameStored(); triviaHsNameEl.hidden = false; }
+      if(triviaHsSaveEl) triviaHsSaveEl.hidden = false;
       if(triviaHsSkipEl) triviaHsSkipEl.hidden = false;
     });
   }
@@ -13513,12 +13479,13 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   function hsSaveScore(){
     if(hsSavedThisGame) return;
     if(hsDeclinedThisGame) return;
-    if(!authUser) return;
-    var name = cleanDisplayName(authDisplayName());
+    var name = cleanDisplayName(triviaHsNameEl ? triviaHsNameEl.value : '');
     if(!name){
-      hsShowMsg('Sign in first — scores are saved under your sign-in name.');
+      hsShowMsg('Type your name first — your score goes on the board under the name you enter.');
+      if(triviaHsNameEl) triviaHsNameEl.focus();
       return;
     }
+    playerNameRemember(name);
     triviaHsSaveEl.disabled = true;
     hsShowMsg('Saving your score…');
     /* One spot per player: look up this name's existing rows first
@@ -13557,6 +13524,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       hsSavedThisGame = true;
       var savedId = saved.id;
       triviaHsSaveEl.hidden = true;
+      if(triviaHsNameEl) triviaHsNameEl.hidden = true;
       hsShowMsg('Saved — you\u2019re on the board!');
       return hsFetchTop3().then(function(rows){
         if(rows && rows.length){
@@ -13583,26 +13551,18 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     hsSaveScore();
   });
   /* Don't save (.165): the player can decline the board entry
-     outright. The score is simply never written — the Save and
-     Sign-in buttons go away, any score stashed for this game
-     on the sign-in-to-save path is dropped, and the declined
-     flag stops a late save for this game. Playing again resets
-     it (hsOnGameEnd), so the choice is per game. */
+     outright. The score is simply never written — the name
+     field and the Save button go away, and the declined flag
+     stops a late save for this game. Playing again resets it
+     (hsOnGameEnd), so the choice is per game. */
   function hsDeclineScore(){
     hsDeclinedThisGame = true;
-    try{
-      var raw = localStorage.getItem(PENDING_SCORE_KEY);
-      if(raw){ var p = JSON.parse(raw); if(p && p.game === 'trivia') localStorage.removeItem(PENDING_SCORE_KEY); }
-    }catch(e){}
     if(triviaHsSaveEl) triviaHsSaveEl.hidden = true;
-    if(triviaHsSignInEl) triviaHsSignInEl.hidden = true;
+    if(triviaHsNameEl) triviaHsNameEl.hidden = true;
     if(triviaHsSkipEl) triviaHsSkipEl.hidden = true;
     hsShowMsg('Not saved \u2014 your score won\u2019t go on the board.');
   }
   if(triviaHsSkipEl) triviaHsSkipEl.addEventListener('click', hsDeclineScore);
-  if(triviaHsSignInEl) triviaHsSignInEl.addEventListener('click', function(){
-    signInToSaveScore('trivia', trivia.score, 0);
-  });
   document.getElementById('triviaStartBtn').addEventListener('click', triviaStart);
   document.getElementById('triviaAgainBtn').addEventListener('click', triviaStart);
   document.getElementById('triviaClose').addEventListener('click', closeTrivia);
@@ -13851,7 +13811,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   var guessHsBoardWrapEl = document.getElementById('guessHsBoardWrap');
   var guessHsBoardEl = document.getElementById('guessHsBoard');
   var guessHsNoteEl = document.getElementById('guessHsNote');
-  var guessHsSignInEl = document.getElementById('guessHsSignIn');
+  var guessHsNameEl = document.getElementById('guessHsName');
   var guessHsSaved = false;
   function guessHsShowMsg(text){
     if(!guessHsMsgEl) return;
@@ -13904,7 +13864,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     guessHsBoardWrapEl.hidden = true;
     guessHsSaveEl.disabled = false;
     if(guessHsSaveEl) guessHsSaveEl.hidden = true;
-    if(guessHsSignInEl) guessHsSignInEl.hidden = true;
+    if(guessHsNameEl) guessHsNameEl.hidden = true;
     guessHsShowMsg('');
     if(!(guess.score > 0)) return;
     var finalScore = guess.score;
@@ -13916,31 +13876,32 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         return;
       }
       if(!hsQualifies(finalScore, rows)) return;
-      if(authUser){
+      var ownName = boardName();
+      if(ownName){
         var own = null;
-        for(var oi = 0; oi < rows.length; oi++){ if(hsPlayerKey(rows[oi].player_name) === hsPlayerKey(authDisplayName())){ own = rows[oi]; break; } }
+        for(var oi = 0; oi < rows.length; oi++){ if(hsPlayerKey(rows[oi].player_name) === hsPlayerKey(ownName)){ own = rows[oi]; break; } }
         if(own && own.score >= finalScore) return;
       }
       var place = hsPlaceFor(finalScore, rows);
       guessHsTitleEl.textContent = 'Congratulations! You made #' + place + ' on the High Score board!';
       guessHsCongratsEl.hidden = false;
-      /* Saving needs a sign-in (Version 2026.11.04.113): signed-in
-         players get the Save button, which saves under their
-         sign-in name — there is no name to type. Signed-out
-         players get the sign-in button instead, which holds the
-         score and saves it under their name after sign-in. */
-      if(guessHsSaveEl) guessHsSaveEl.hidden = !authUser;
-      if(guessHsSignInEl) guessHsSignInEl.hidden = !!authUser;
+      /* Saving needs no sign-in (.175): the player types their
+         name — the field is filled in with the name this device
+         remembers — and Save puts the score on the board
+         under that name. */
+      if(guessHsNameEl){ guessHsNameEl.value = playerNameStored(); guessHsNameEl.hidden = false; }
+      if(guessHsSaveEl) guessHsSaveEl.hidden = false;
     });
   }
   function guessHsSaveScore(){
     if(guessHsSaved) return;
-    if(!authUser) return;
-    var name = cleanDisplayName(authDisplayName());
+    var name = cleanDisplayName(guessHsNameEl ? guessHsNameEl.value : '');
     if(!name){
-      guessHsShowMsg('Sign in first — scores are saved under your sign-in name.');
+      guessHsShowMsg('Type your name first — your score goes on the board under the name you enter.');
+      if(guessHsNameEl) guessHsNameEl.focus();
       return;
     }
+    playerNameRemember(name);
     guessHsSaveEl.disabled = true;
     guessHsShowMsg('Saving your score…');
     sb(GUESS_TABLE + '?select=id,player_name,score,created_at&order=score.desc,created_at.asc').then(function(all){
@@ -13972,6 +13933,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       guessHsSaved = true;
       var savedId = saved.id;
       guessHsSaveEl.hidden = true;
+      if(guessHsNameEl) guessHsNameEl.hidden = true;
       guessHsShowMsg('Saved — you\u2019re on the board!');
       return guessHsFetchTop3().then(function(rows){
         if(rows && rows.length){
@@ -13997,82 +13959,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   if(guessHsSaveEl) guessHsSaveEl.addEventListener('click', function(){
     guessHsSaveScore();
   });
-  if(guessHsSignInEl) guessHsSignInEl.addEventListener('click', function(){
-    signInToSaveScore('guess', guess.score, 0);
-  });
-
-  /* ---------- Sign in to save your score (all three games) ----------
-     The end-screen button (shown only while signed out) stashes
-     the finished game's score on this device and starts Google
-     sign-in. Sign-in leaves the page and comes back, so the score
-     cannot ride along in memory — when the player returns signed
-     in, applyAuthSession() calls maybeSavePendingGameScore(),
-     which saves the stashed score under their own display name
-     with the boards' usual one-spot-per-player rules and says so
-     in a toast. The stash is taken (and so cleared) before the
-     save is attempted, so it can only ever fire once; a stash
-     older than an hour is dropped silently. */
-  var PENDING_SCORE_KEY = 'wr-pending-game-score';
-  function stashPendingGameScore(game, score, streak){
-    try{ localStorage.setItem(PENDING_SCORE_KEY, JSON.stringify({ game: game, score: score, streak: streak || 0, ts: Date.now() })); }catch(e){}
-  }
-  function takePendingGameScore(){
-    var p = null;
-    try{
-      var raw = localStorage.getItem(PENDING_SCORE_KEY);
-      if(raw){ p = JSON.parse(raw); localStorage.removeItem(PENDING_SCORE_KEY); }
-    }catch(e){}
-    if(!p || !p.game || typeof p.score !== 'number') return null;
-    if(Date.now() - (p.ts || 0) > 60 * 60 * 1000) return null;
-    return p;
-  }
-  function signInToSaveScore(game, score, streak){
-    stashPendingGameScore(game, score, streak);
-    signInWithGoogle();
-  }
-  /* One spot per player, best score only — the same save the
-     end-screen forms make, for an arbitrary name and score.
-     Resolves 'saved', 'best' (the score did not beat the player's
-     own best, so nothing was written) or 'error'. */
-  function hsSaveCore(table, name, score, streak){
-    var withStreak = (table === PAIRING_TABLE);
-    var cols = withStreak ? 'id,player_name,score,best_streak,created_at' : 'id,player_name,score,created_at';
-    return sb(table + '?select=' + cols + '&order=score.desc,created_at.asc').then(function(all){
-      var mine = (Array.isArray(all) ? all : []).filter(function(r){ return hsPlayerKey(r.player_name) === hsPlayerKey(name); });
-      if(mine.length && mine[0].score >= score) return 'best';
-      if(mine.length){
-        var bestId = mine[0].id;
-        var body = { score: score, created_at: new Date().toISOString() };
-        if(withStreak) body.best_streak = streak || 0;
-        var ops = [ sb(table + '?id=eq.' + encodeURIComponent(bestId), { method: 'PATCH', prefer: 'return=representation', token: sbAuthToken(), body: body }) ];
-        mine.slice(1).forEach(function(r){
-          ops.push(sb(table + '?id=eq.' + encodeURIComponent(r.id), { method: 'DELETE', prefer: 'return=minimal', token: sbAuthToken() }));
-        });
-        return Promise.all(ops).then(function(){ return 'saved'; });
-      }
-      var post = { player_name: name, score: score };
-      if(withStreak) post.best_streak = streak || 0;
-      return sb(table, { method: 'POST', prefer: 'return=representation', token: sbAuthToken(), body: post }).then(function(){ return 'saved'; });
-    }, function(err){
-      if(window.console) console.warn('Sign-in score save failed:', err);
-      return 'error';
-    });
-  }
-  function maybeSavePendingGameScore(){
-    if(!authUser) return;
-    var p = takePendingGameScore();
-    if(!p) return;
-    var name = cleanDisplayName(authDisplayName());
-    if(!name) return;
-    var table = p.game === 'trivia' ? HS_TABLE : (p.game === 'pairing' ? PAIRING_TABLE : (p.game === 'guess' ? GUESS_TABLE : null));
-    var label = p.game === 'trivia' ? 'Wine Trivia' : (p.game === 'pairing' ? 'Pairing Quiz' : (p.game === 'guess' ? 'Guess the Wine' : ''));
-    if(!table || !label) return;
-    hsSaveCore(table, name, p.score, p.streak).then(function(result){
-      if(result === 'saved') syncToast('Your ' + label + ' score of ' + p.score + ' was saved to the High Score board.');
-      else if(result === 'best') syncToast('Your ' + label + ' score of ' + p.score + ' didn\u2019t beat your best — the board keeps your best.');
-      else syncToast('Couldn\u2019t save your ' + label + ' score to the board — it may not be set up yet, or the connection dropped.', true);
-    });
-  }
 
   /* ---------- Pairing Quiz — which wine with this dish? ----------
      A third game in Games & Contests, beside Wine Trivia and Guess
@@ -14155,7 +14041,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   var pairingHsBoardWrapEl = document.getElementById('pairingHsBoardWrap');
   var pairingHsBoardEl = document.getElementById('pairingHsBoard');
   var pairingHsNoteEl = document.getElementById('pairingHsNote');
-  var pairingHsSignInEl = document.getElementById('pairingHsSignIn');
+  var pairingHsNameEl = document.getElementById('pairingHsName');
   var pq = { playing:false, locked:false, deck:[], pos:0, current:null,
     score:0, answered:0, best:0, streak:0, bestStreak:0, returnFocus:null, savedThisGame:false };
   function pqKey(b, p, s){ return String(b + '|' + p + '|' + s).toLowerCase(); }
@@ -14427,7 +14313,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     pairingHsCongratsEl.hidden = true;
     pairingHsNoteEl.hidden = true;
     pairingHsBoardWrapEl.hidden = true;
-    if(pairingHsSignInEl) pairingHsSignInEl.hidden = true;
+    if(pairingHsNameEl) pairingHsNameEl.hidden = true;
     pairingHsSaveEl.disabled = false;
     if(pairingHsSaveEl) pairingHsSaveEl.hidden = true;
     pqHsShowMsg('');
@@ -14441,31 +14327,32 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         return;
       }
       if(!hsQualifies(finalScore, rows)) return;
-      if(authUser){
+      var ownName = boardName();
+      if(ownName){
         var own = null;
-        for(var oi = 0; oi < rows.length; oi++){ if(hsPlayerKey(rows[oi].player_name) === hsPlayerKey(authDisplayName())){ own = rows[oi]; break; } }
+        for(var oi = 0; oi < rows.length; oi++){ if(hsPlayerKey(rows[oi].player_name) === hsPlayerKey(ownName)){ own = rows[oi]; break; } }
         if(own && own.score >= finalScore) return;
       }
       var place = hsPlaceFor(finalScore, rows);
       pairingHsTitleEl.textContent = 'Congratulations! You made #' + place + ' on the High Score board!';
       pairingHsCongratsEl.hidden = false;
-      /* Saving needs a sign-in (Version 2026.11.04.113): signed-in
-         players get the Save button, which saves under their
-         sign-in name — there is no name to type. Signed-out
-         players get the sign-in button instead, which holds the
-         score and saves it under their name after sign-in. */
-      if(pairingHsSaveEl) pairingHsSaveEl.hidden = !authUser;
-      if(pairingHsSignInEl) pairingHsSignInEl.hidden = !!authUser;
+      /* Saving needs no sign-in (.175): the player types their
+         name — the field is filled in with the name this device
+         remembers — and Save puts the score on the board
+         under that name. */
+      if(pairingHsNameEl){ pairingHsNameEl.value = playerNameStored(); pairingHsNameEl.hidden = false; }
+      if(pairingHsSaveEl) pairingHsSaveEl.hidden = false;
     });
   }
   function pqHsSaveScore(){
     if(pq.savedThisGame) return;
-    if(!authUser) return;
-    var name = cleanDisplayName(authDisplayName());
+    var name = cleanDisplayName(pairingHsNameEl ? pairingHsNameEl.value : '');
     if(!name){
-      pqHsShowMsg('Sign in first — scores are saved under your sign-in name.');
+      pqHsShowMsg('Type your name first — your score goes on the board under the name you enter.');
+      if(pairingHsNameEl) pairingHsNameEl.focus();
       return;
     }
+    playerNameRemember(name);
     pairingHsSaveEl.disabled = true;
     pqHsShowMsg('Saving your score\u2026');
     sb(PAIRING_TABLE + '?select=id,player_name,score,best_streak,created_at&order=score.desc,created_at.asc').then(function(all){
@@ -14497,6 +14384,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       pq.savedThisGame = true;
       var savedId = saved.id;
       pairingHsSaveEl.hidden = true;
+      if(pairingHsNameEl) pairingHsNameEl.hidden = true;
       pqHsShowMsg('Saved \u2014 you\u2019re on the board!');
       return pqHsFetchTop3().then(function(rows){
         if(rows && rows.length){
@@ -14532,9 +14420,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   document.getElementById('pairingDoneBtn').addEventListener('click', closePairing);
   if(pairingHsSaveEl) pairingHsSaveEl.addEventListener('click', function(){
     pqHsSaveScore();
-  });
-  if(pairingHsSignInEl) pairingHsSignInEl.addEventListener('click', function(){
-    signInToSaveScore('pairing', pq.score, pq.bestStreak);
   });
   pairingQuizOverlay.addEventListener('click', function(ev){ if(ev.target === pairingQuizOverlay) closePairing(); });
   document.addEventListener('keydown', function(ev){
@@ -17315,13 +17200,13 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   var outboxFlushing = false;
   function flushOutbox(){
     if(outboxFlushing || !outbox.length) return Promise.resolve();
-    /* Signed-in-as guard: while signed out, auth-bound entries
-       (change-log rows) hold; while signed in as someone else,
-       those entries hold too — an entry only ever sends as the
-       user who made it. Catalogue/store entries carry no user and
-       always send: those writes use the publishable key either
-       way, exactly as their live versions do. */
-    var uid = (typeof authUser !== 'undefined' && authUser) ? authUser.id : null;
+    /* Identity guard (.175): an entry only ever sends as the
+       identity that made it — the owner's account while signed
+       in, this device's own id while not. Catalogue/store
+       entries carry no user and always send: those writes use
+       the publishable key either way, exactly as their live
+       versions do. */
+    var uid = actorId();
     var due = outbox.filter(function(e){ return !e.userId || e.userId === uid; });
     if(!due.length){ outboxNote(); return Promise.resolve(); }
     outboxFlushing = true;
@@ -17544,21 +17429,19 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      using the plain sb() fetch calls; the likes and change-log
      calls pass the signed-in user's access token (sb opts.token)
      so those rows are written as that user.
-     BROWSING IS OPEN — there is no sign-in wall. The product
-     list, search, filters, Settings, Documents and the scanner
-     are all visible and usable without signing in, exactly as
-     before sign-in existed. Sign-in is required only to MAKE
-     CHANGES: requireSignIn() guards loves and product
-     edits/adds at the heart button, openEditor() (Edit / Add
-     product / the scanner's "Add as a new product"), the
-     ⋮-menu toggles, the barcode link save, Admin appointments
-     and bans, and as a backstop in the editor's submit — a
-     signed-out user gets a clear sign-in prompt and the action
-     does not proceed. The supabase-js session persists across
-     visits, so a returning signed-in user is still signed in.
-     A banned account is signed out and blocked. (Before the
-     .159 employee gate it could still browse the public list;
-     the app no longer opens for anyone signed out.)
+     (.175: authentication is GONE from the app except as the
+     Admin area's key. The app opens straight into the product
+     list; loves, product edits/adds, the menu toggles, the
+     barcode link save, comments and suggestions all work for
+     everyone with no sign-in — requireSignIn() now always
+     returns true, and rows are written under the device
+     identity (actorId()/actorName()) instead of an account.
+     The supabase-js session persists across visits, and the
+     only place it is ever asked for is the Admin button:
+     signing in there unlocks Admin only for the owner's
+     account. The .159-.172 employee gate, the appeal form
+     and ban enforcement are removed or inert; their tables
+     are kept as records.)
      Two new shared tables, both OPTIONAL in the same way
      store_cooler was: while either is missing its feature
      degrades to a clear message and everything else keeps
@@ -17697,7 +17580,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      came back blank (native count-history rows landed nameless). */
   window.__grapevineScanContext = function(){
     var n = '', e = '';
-    try{ if(authUser){ e = authUser.email || ''; n = authDisplayName() || ''; } }catch(x){}
+    try{ n = actorName() || ''; if(authUser){ e = authUser.email || ''; } }catch(x){}
     var s = '';
     try{ s = activeStore ? String(activeStore) : (localStorage.getItem('wr-current-store') || '358'); }catch(x){ s = '358'; }
     return { store: s, name: n, email: e };
@@ -17719,6 +17602,34 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     if(!authUser) return '';
     return customDisplayName || authGoogleName();
   }
+  /* ---------- Identity without an account (.175) ----------
+     Nothing in the app needs a sign-in any more, but loves,
+     comments, suggestions and the change history still carry
+     a name and an id, so entries can be told apart and their
+     maker can edit or delete them on the device that made
+     them. Signed in (in practice only the app owner, for the
+     Admin area) that identity is the account. Signed out it
+     is this device: a random id kept in localStorage, and
+     the name typed for the game boards (playerNameStored),
+     falling back to "Guest" until one is set. boardName()
+     is the same without the fallback — it answers "is there
+     a name that could own a board row?" */
+  var DEVICE_ID_KEY = 'wr-device-id';
+  function deviceId(){
+    var id = '';
+    try{ id = localStorage.getItem(DEVICE_ID_KEY) || ''; }catch(e){}
+    if(!id){
+      id = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c){
+        var r = (Math.random() * 16) | 0, v = (c === 'x') ? r : ((r & 0x3) | 0x8);
+        return v.toString(16);
+      });
+      try{ localStorage.setItem(DEVICE_ID_KEY, id); }catch(e){}
+    }
+    return id;
+  }
+  function actorId(){ return authUser ? authUser.id : deviceId(); }
+  function actorName(){ return authUser ? authDisplayName() : (playerNameStored() || 'Guest'); }
+  function boardName(){ return authUser ? authDisplayName() : playerNameStored(); }
   function loadLocalDisplayName(userId){
     if(!userId) return '';
     try{ return cleanDisplayName(localStorage.getItem(DISPLAY_NAME_KEY_PREFIX + userId) || ''); }
@@ -18011,17 +17922,13 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   }
   /* ----- the per-action sign-in check ----- */
   function requireSignIn(what){
-    if(authUser){
-      /* A banned account is blocked here even before the
-         blocklist check signs it out: no loving, no edits/adds */
-      if(isCurrentUserBanned()){
-        enforceBanIfNeeded();
-        return false;
-      }
-      return true;
-    }
-    showSignInPrompt(what);
-    return false;
+    /* .175: nothing in the app asks for a sign-in any more —
+       loves, product edits and adds, stores, comments and
+       suggestions all work for everyone, signed in or not.
+       The one remaining sign-in is the Admin area's own door
+       (see the Admin button), which does not come through
+       here. The call sites stay; this now always says yes. */
+    return true;
   }
   /* ----- the blocked-account notice ----- */
   function showBannedPrompt(){
@@ -18073,7 +17980,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   document.addEventListener('keydown', function(ev){
     if(ev.key === 'Escape' && signinOverlay && !signinOverlay.hidden) closeSignInPrompt();
   });
-  document.getElementById('signInBtn').addEventListener('click', signInWithGoogle);
   document.getElementById('signOutBtn').addEventListener('click', function(){
     if(!authClient) return;
     authClient.auth.signOut().then(function(){}, function(err){ if(window.console) console.warn(err); });
@@ -18245,8 +18151,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   }
   function postLike(pid, bare){
     var body = bare
-      ? { user_id: authUser.id, product_id: pid }
-      : { user_id: authUser.id, product_id: pid, user_email: authUser.email || null, user_name: authDisplayName() };
+      ? { user_id: actorId(), product_id: pid }
+      : { user_id: actorId(), product_id: pid, user_email: authUser ? (authUser.email || null) : null, user_name: actorName() };
     return sb('user_likes', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', token: sbAuthToken(), body: body, noQueue: true });
   }
   function saveLike(pid){
@@ -18299,13 +18205,13 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
        ever added to the table, the first attempt succeeds and the
        name snapshot is stored exactly as originally designed. */
     var req = (liked
-      ? sb('user_likes?user_id=eq.' + encodeURIComponent(authUser.id) + '&product_id=eq.' + encodeURIComponent(pid), { method: 'DELETE', prefer: 'return=minimal', token: sbAuthToken(), noQueue: true })
+      ? sb('user_likes?user_id=eq.' + encodeURIComponent(actorId()) + '&product_id=eq.' + encodeURIComponent(pid), { method: 'DELETE', prefer: 'return=minimal', token: sbAuthToken(), noQueue: true })
       : saveLike(pid)).catch(function(err){
         if(isNetworkError(err)){
           /* Offline (2026.11.04.27): the heart stays as flipped and
              the love queues — it sends itself on reconnect, as
              this same user only */
-          outboxAdd({ kind: 'like', likePid: pid, liked: !liked, userId: authUser ? authUser.id : '', label: 'a love' });
+          outboxAdd({ kind: 'like', likePid: pid, liked: !liked, userId: actorId(), label: 'a love' });
           outboxNote();
           syncToast('Saved on this phone — your love syncs when a connection is back.', false);
           return null;
@@ -18331,7 +18237,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       likeCounts = {}; myLikes = {};
       (list || []).forEach(function(l){
         likeCounts[l.product_id] = (likeCounts[l.product_id] || 0) + 1;
-        if(authUser && l.user_id === authUser.id) myLikes[l.product_id] = 1;
+        if(l.user_id === actorId()) myLikes[l.product_id] = 1;
       });
       refreshAllLikes();
       applyQueuedLikes();
@@ -18361,7 +18267,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     if(typeof outbox === 'undefined' || !outbox.length) return;
     var changed = false;
     outbox.forEach(function(e){
-      if(e.kind !== 'like' || !authUser || e.userId !== authUser.id) return;
+      if(e.kind !== 'like' || e.userId !== actorId()) return;
       if(e.liked && !myLikes[e.likePid]){ myLikes[e.likePid] = 1; likeCounts[e.likePid] = (likeCounts[e.likePid] || 0) + 1; changed = true; }
       if(!e.liked && myLikes[e.likePid]){ delete myLikes[e.likePid]; likeCounts[e.likePid] = Math.max(0, (likeCounts[e.likePid] || 1) - 1); changed = true; }
     });
@@ -18659,9 +18565,9 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      before user ids were recorded. Anything else is not theirs
      and gets no Edit / Delete. */
   function isOwnComment(c){
-    if(!authUser || !c) return false;
-    if(c.user_id) return !!authUser.id && c.user_id === authUser.id;
-    return !!c.user_email && !!authUser.email && String(c.user_email).toLowerCase() === String(authUser.email).toLowerCase();
+    if(!c) return false;
+    if(c.user_id) return c.user_id === actorId();
+    return !!c.user_email && !!authUser && !!authUser.email && String(c.user_email).toLowerCase() === String(authUser.email).toLowerCase();
   }
   function buildCommentItem(c, row){
     var item = document.createElement('div');
@@ -18706,8 +18612,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      the update can only ever land on their own comment. The
      count does not change, so no badge moves. */
   function startEditComment(item, c, tx, actions, row){
-    if(!authUser){ showSignInPrompt('edit your comment'); return; }
-    if(isCurrentUserBanned()){ enforceBanIfNeeded(); return; }
     if(item.querySelector('.wc-edit')) return;
     tx.hidden = true;
     actions.hidden = true;
@@ -18731,8 +18635,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     saveBtn.className = 'btn-save-small';
     saveBtn.textContent = 'Save changes';
     saveBtn.addEventListener('click', function(){
-      if(!authUser){ showSignInPrompt('edit your comment'); return; }
-      if(isCurrentUserBanned()){ enforceBanIfNeeded(); return; }
       var newText = ta.value.trim();
       if(!newText){
         errEl.textContent = 'Write your comment first \u2014 or Delete it instead.';
@@ -18742,7 +18644,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       }
       errEl.hidden = true;
       saveBtn.disabled = true;
-      sb('product_comments?id=eq.' + encodeURIComponent(c.id) + '&user_id=eq.' + encodeURIComponent(authUser.id), { method: 'PATCH', prefer: 'return=minimal', token: sbAuthToken(), body: { comment: newText } }).then(function(){
+      sb('product_comments?id=eq.' + encodeURIComponent(c.id) + '&user_id=eq.' + encodeURIComponent(actorId()), { method: 'PATCH', prefer: 'return=minimal', token: sbAuthToken(), body: { comment: newText } }).then(function(){
         syncToast('Your comment was updated.', false);
         renderComments(row);
       }, function(err){
@@ -18770,8 +18672,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      above, and the wine's count badge drops by one the moment
      it lands — no refetch needed. */
   function startDeleteComment(c, actions, row){
-    if(!authUser){ showSignInPrompt('delete your comment'); return; }
-    if(isCurrentUserBanned()){ enforceBanIfNeeded(); return; }
     actions.innerHTML = '';
     var q = document.createElement('span');
     q.className = 'wc-confirm';
@@ -18782,10 +18682,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     yesBtn.className = 'btn-ban-small';
     yesBtn.textContent = 'Delete';
     yesBtn.addEventListener('click', function(){
-      if(!authUser){ showSignInPrompt('delete your comment'); return; }
-      if(isCurrentUserBanned()){ enforceBanIfNeeded(); return; }
       yesBtn.disabled = true;
-      sb('product_comments?id=eq.' + encodeURIComponent(c.id) + '&user_id=eq.' + encodeURIComponent(authUser.id), { method: 'DELETE', prefer: 'return=minimal', token: sbAuthToken() }).then(function(){
+      sb('product_comments?id=eq.' + encodeURIComponent(c.id) + '&user_id=eq.' + encodeURIComponent(actorId()), { method: 'DELETE', prefer: 'return=minimal', token: sbAuthToken() }).then(function(){
         var pid = rowPidOf(row);
         if(pid) commentCounts[pid] = Math.max(0, (commentCounts[pid] || 1) - 1);
         refreshCommentBadges();
@@ -18808,10 +18706,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   function submitComment(row){
     var els = threadEls(row);
     if(!els) return;
-    /* Re-checked at the moment of sending, not just implied by
-       the thread being open: no signed-in (unbanned) user, no
-       comment — a signed-out user gets the sign-in prompt here
-       and nothing is posted */
+    /* .175: no sign-in stands in front of this any more —
+       the comment posts under this device's name and id */
     if(!requireSignIn('comment on wines')) return;
     var pid = rowPidOf(row);
     if(!pid){
@@ -18827,11 +18723,11 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     if(els.err) els.err.hidden = true;
     if(els.send) els.send.disabled = true;
     sb('product_comments', { method: 'POST', prefer: 'return=minimal', token: sbAuthToken(), noQueue: true, body: {
-      product_id: pid, user_id: authUser.id, user_email: authUser.email || null,
-      user_name: authDisplayName(), comment: text
+      product_id: pid, user_id: actorId(), user_email: authUser ? (authUser.email || null) : null,
+      user_name: actorName(), comment: text
     } }).catch(function(err){
       if(isNetworkError(err)){
-        outboxAdd({ kind: 'comment', body: { product_id: pid, user_id: authUser.id, user_email: authUser.email || null, user_name: authDisplayName(), comment: text }, userId: authUser.id, label: 'a comment' });
+        outboxAdd({ kind: 'comment', body: { product_id: pid, user_id: actorId(), user_email: authUser ? (authUser.email || null) : null, user_name: actorName(), comment: text }, userId: actorId(), label: 'a comment' });
         outboxNote();
         return 'queued';
       }
@@ -19052,10 +18948,10 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         product_id: rowPidOf(row) || null,
         action: changeActionFor(changeText),
         details: changeText,
-        user_id: authUser.id
+        user_id: actorId()
       };
-      if(level < 2) body.user_email = authUser.email || null;
-      if(level < 1) body.user_name = authDisplayName();
+      if(level < 2) body.user_email = authUser ? (authUser.email || null) : null;
+      if(level < 1) body.user_name = actorName();
     } else {
       /* Legacy shape (levels 4–7): change / product_label, for a
          table recreated from the older documented SQL */
@@ -19063,11 +18959,11 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       body = {
         product_id: rowPidOf(row) || null,
         change: changeText,
-        user_id: authUser.id
+        user_id: actorId()
       };
       if(l < 3) body.product_label = row ? (detailLabel(row) || null) : null;
-      if(l < 2) body.user_email = authUser.email || null;
-      if(l < 1) body.user_name = authDisplayName();
+      if(l < 2) body.user_email = authUser ? (authUser.email || null) : null;
+      if(l < 1) body.user_name = actorName();
     }
     return sb('product_changes', { method: 'POST', prefer: 'return=minimal', token: sbAuthToken(), body: body, keepalive: true, noQueue: true }).then(function(r){ return r; }, function(err){
       /* Offline (2026.11.04.27): queue the log entry — it carries
@@ -19078,8 +18974,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     });
   }
   function sbLogChange(row, changeText){
-    if(!authUser || !changeText) return Promise.resolve();
-    if(isCurrentUserBanned()) return Promise.resolve();
+    if(!changeText) return Promise.resolve();
     function attempt(level){
       return postChange(row, changeText, level).then(function(){
         changesBodyLevel = level;
@@ -19144,47 +19039,36 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       loadLikes();
     }
     if(authUser){
-      /* The blocklist is checked on every session first: if this
-         account is banned, it is signed out with the blocked
-         message and the session goes no further (no sign-in
-         record, no loves, no edits). loadBanned() itself runs
-         the enforcement once its fetch lands, and the check
-         below covers a blocklist already loaded in memory */
-      loadBanned();
-      if(isCurrentUserBanned()){
-        enforceBanIfNeeded();
-        return;
-      }
       /* Every signed-in session is recorded for the Admin area's
          Signed-in users list, and the appointed-admins list is
-         refreshed so an appointment (or removal) made since the
-         last visit takes effect on this one */
+         refreshed so the Admin area's own lists are current.
+         (.175: a session is only ever the Admin key now — no
+         gate, no employee check and no ban enforcement hangs
+         off it any more.) */
       window.__gvAuthEmail = authUser.email || '';
       recordSignIn(eventName);
-      var adminsSettled = loadAdmins();
-      /* .159: the employee gate is checked on every session.
-         The verdict lands when the employee list settles, and
-         again when the appointed-admins list settles (an
-         appointed admin passes even if their name is not on
-         the employee list) */
-      loadEmployees();
-      loadEmployeeAliases();
-      if(adminsSettled && adminsSettled.then) adminsSettled.then(function(){ evaluateGate(); }, function(){ evaluateGate(); });
-      evaluateGate();
+      loadAdmins();
       /* Display names: the user's own shared name (another
          device may have set it) and the shared map behind every
          other user's rendered name */
       loadOwnDisplayName();
       loadDisplayNames();
-      /* A game score stashed before sign-in by a game's "Sign in
-         to save your score" button is saved now, under this
-         player's own name */
-      maybeSavePendingGameScore();
+      /* Arriving signed in from the Admin door: if Admin was
+         asked for just before this sign-in, open it now for
+         the owner — or say plainly that this account does
+         not open it */
+      var adminWanted = 0;
+      try{ adminWanted = parseInt(localStorage.getItem(ADMIN_SIGNIN_KEY) || '0', 10) || 0; localStorage.removeItem(ADMIN_SIGNIN_KEY); }catch(e){}
+      if(adminWanted && Date.now() - adminWanted < 15 * 60 * 1000){
+        if(isBootstrapAdmin()){
+          if(settingsOverlay && !settingsOverlay.hidden) closeSettings();
+          openAdmin();
+        } else {
+          syncToast('The Admin area is restricted to approved admins only.', true);
+        }
+      }
     }
-    /* .159: signing out lands on the employee gate — the app
-       no longer stays open for browsing signed out. A live
-       session was gated in the signed-in branch above */
-    if(!authUser){ window.__gvAuthEmail = ''; evaluateGate(); }
+    if(!authUser){ window.__gvAuthEmail = ''; }
   }
   if(authClient){
     if(window.location.hash && window.location.hash.indexOf('error=') !== -1){
@@ -19329,6 +19213,11 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      themselves. Bans and unbans are written to the action log
      via sbLogChange, like every other admin-visible action. */
   var BOOTSTRAP_ADMIN_EMAILS = ['halroben8@gmail.com'];
+  /* .175: set when the Admin button is tapped while signed
+     out, so the sign-in it starts can land in the Admin area
+     (or be refused) when the session arrives — see
+     applyAuthSession. A timestamp, so a stale ask expires. */
+  var ADMIN_SIGNIN_KEY = 'wr-admin-signin';
   var appointedAdmins = [], adminsReady = null, signinsReady = null;
   var lastSigninRecordAt = 0, bootstrapAdminRecorded = false;
   function isBootstrapAdmin(){
@@ -19583,25 +19472,11 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     if((!signinOverlay || signinOverlay.hidden) && (!bannedOverlay || bannedOverlay.hidden)) document.body.style.overflow = '';
   }
   function evaluateGate(){
-    if(!gateOverlay) return;
-    if(!authUser){ showGate('signin'); return; }
-    if(isBootstrapAdmin()){ hideGate(); return; }
-    if(employeesReady === true){
-      if(employeeNameMatches(authGoogleName())){ rememberGateOk(); hideGate(); return; }
-      if(adminsReady === null || aliasesReady === null){ showGate('checking'); return; }
-      if(isAppointed()){ hideGate(); return; }
-      clearGateOk();
-      showGate('denied');
-      return;
-    }
-    /* The list hasn't loaded (offline, or the table isn't
-       there): a remembered pass for this exact account and
-       Google name still lets them in, and an appointed admin
-       passes on the admins list alone */
-    if(readGateOk()){ hideGate(); return; }
-    if(adminsReady === true && isAppointed()){ hideGate(); return; }
-    if(employeesReady === false){ showGate('error'); return; }
-    showGate('checking');
+    /* .175: the employee gate is gone — nothing is checked
+       and nothing is shown. Kept as a no-op because a few
+       Admin-side actions still call it after touching the
+       (retained) employee list and name aliases. */
+    hideGate();
   }
   function loadEmployeeAliases(){
     if(!authUser) return Promise.resolve();
@@ -19647,28 +19522,11 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     });
   }
   function gateInit(){
-    if(!gateOverlay) return;
-    /* The device-cached employee list stands in immediately,
-       so a returning approved user is not held up waiting on
-       the network before the first check can run */
-    try{
-      var raw = localStorage.getItem(GATE_LIST_KEY);
-      if(raw){ var arr = JSON.parse(raw); if(Array.isArray(arr) && arr.length) setEmployeeNames(arr); }
-    }catch(e){}
-    try{
-      var rawA = localStorage.getItem(GATE_ALIAS_KEY);
-      if(rawA){ var mapA = JSON.parse(rawA); if(mapA && typeof mapA === 'object') employeeAliases = mapA; }
-    }catch(e){}
-    var inBtn = document.getElementById('gateSignInBtn');
-    if(inBtn) inBtn.addEventListener('click', function(){ signInWithGoogle(); });
-    var outBtn = document.getElementById('gateSignOutBtn');
-    if(outBtn) outBtn.addEventListener('click', function(){
-      if(authClient) authClient.auth.signOut().then(function(){}, function(err){ if(window.console) console.warn(err); });
-    });
-    var retryBtn = document.getElementById('gateRetryBtn');
-    if(retryBtn) retryBtn.addEventListener('click', function(){ window.location.reload(); });
-    if(authClient) showGate('checking');
-    else showGate('error');
+    /* .175: there is no sign-in gate. The app opens straight
+       into the product list for everyone; the gate overlay
+       itself was removed from the page, and this stays only
+       so the boot call below still runs. */
+    if(gateOverlay) gateOverlay.hidden = true;
   }
   gateInit();
 
@@ -19750,30 +19608,13 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      signed-in session (applyAuthSession, the Admin flow and
      the 30-second tick, which already gates on authUser), never
      for an anonymous browsing session */
-  /* Signs a banned signed-in user out and shows the blocked
-     notice. Runs at most once per banned user id per page load;
-     requireSignIn keeps blocking signed-in features for as long
-     as they somehow remain signed in. Browsing stays open: the
-     blocked account can still view the public list, it just
-     can't love wines or make changes. */
+  /* .175: bans no longer block anything. The app uses no
+     accounts to open or edit, so there is nothing to lock a
+     banned account out of; the blocklist stays in the Admin
+     area as a record only. Kept as a function because older
+     call sites still name it — it now never acts. */
   function enforceBanIfNeeded(){
-    if(!authUser || !isCurrentUserBanned()) return false;
-    if(banEnforcedForId !== authUser.id){
-      banEnforcedForId = authUser.id;
-      /* Close any restricted / signed-in surface they had open */
-      closeAdmin();
-      closeSuggest();
-      closeSettings();
-      myLikes = {};
-      refreshAllLikes();
-      if(likedOnlyOn() && likedToggle) likedToggle.setAttribute('aria-pressed', 'false');
-      apply();
-      showBannedPrompt();
-      if(authClient){
-        authClient.auth.signOut().then(function(){}, function(err){ if(window.console) console.warn(err); });
-      }
-    }
-    return true;
+    return false;
   }
   function banUser(entry){
     if(!isAppointed()){ syncToast('Only appointed admins can ban users.', true); return; }
@@ -20511,9 +20352,10 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   if(aliasAddBtnEl) aliasAddBtnEl.addEventListener('click', addEmployeeAlias);
   loadRomanceTagsAccess();
   function openAdmin(){
-    /* The gate, checked again at the door: no appointment, no
-       entry — and none of the three lists is even fetched */
-    if(!isAppointed()){
+    /* Checked again at the door (.175): the owner's Google
+       account only — no owner sign-in, no entry, and none of
+       the lists is even fetched */
+    if(!isBootstrapAdmin()){
       syncToast('The Admin area is restricted to approved admins only.', true);
       return;
     }
@@ -20558,18 +20400,18 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     if(editorOverlay.hidden && storeOverlay.hidden && settingsOverlay.hidden && knowledgeOverlay.hidden && sampleOverlay.hidden && cheatOverlay.hidden && supportOverlay.hidden && scannerOverlay.hidden && scanLinkOverlay.hidden && signinOverlay.hidden && suggestOverlay.hidden) document.body.style.overflow = '';
   }
   document.getElementById('adminBtn').addEventListener('click', function(){
-    if(!authUser){ requireSignIn('open the Admin area'); return; }
-    if(isCurrentUserBanned()){ enforceBanIfNeeded(); return; }
-    if(isAppointed()){ closeSettings(); openAdmin(); return; }
-    if(adminsReady !== true){
-      /* The appointments list may simply not have arrived yet —
-         fetch it once before saying no */
-      loadAdmins().then(function(){
-        if(isAppointed()){ closeSettings(); openAdmin(); }
-        else syncToast('The Admin area is restricted to approved admins only.', true);
-      });
+    /* .175: the Admin area is the app's only locked door, and
+       the key is the owner's Google sign-in — no other account
+       opens it, whatever the appointed-admins list says.
+       Signed out, tapping Admin offers that sign-in and
+       remembers the ask, so an owner sign-in lands straight
+       in Admin (see applyAuthSession). */
+    if(!authUser){
+      try{ localStorage.setItem(ADMIN_SIGNIN_KEY, String(Date.now())); }catch(e){}
+      showSignInPrompt('open the Admin area');
       return;
     }
+    if(isBootstrapAdmin()){ closeSettings(); openAdmin(); return; }
     syncToast('The Admin area is restricted to approved admins only.', true);
   });
   document.getElementById('adminClose').addEventListener('click', closeAdmin);
@@ -20730,10 +20572,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   function submitSuggestion(){
     var ta = document.getElementById('suggestText');
     var sendBtn = document.getElementById('suggestSend');
-    /* Re-checked at the moment of sending, not just when the
-       form opened: no signed-in (unbanned) user, no submission */
-    if(!authUser){ showSignInPrompt('leave a suggestion'); return; }
-    if(isCurrentUserBanned()){ enforceBanIfNeeded(); return; }
+    /* .175: no sign-in stands in front of this either — the
+       suggestion posts under this device's name and id */
     var text = ta ? ta.value.trim() : '';
     if(!text){
       showSuggestErr('Write your comment or suggestion first.');
@@ -20745,11 +20585,11 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     hideSuggestThanks();
     if(sendBtn) sendBtn.disabled = true;
     sb('user_suggestions', { method: 'POST', prefer: 'return=minimal', token: sbAuthToken(), noQueue: true, body: {
-      user_id: authUser.id, user_email: authUser.email || null, user_name: authDisplayName(),
+      user_id: actorId(), user_email: authUser ? (authUser.email || null) : null, user_name: actorName(),
       suggestion: text
     } }).catch(function(err){
       if(isNetworkError(err)){
-        outboxAdd({ kind: 'suggestion', body: { user_id: authUser.id, user_email: authUser.email || null, user_name: authDisplayName(), suggestion: text }, userId: authUser.id, label: 'a suggestion' });
+        outboxAdd({ kind: 'suggestion', body: { user_id: actorId(), user_email: authUser ? (authUser.email || null) : null, user_name: actorName(), suggestion: text }, userId: actorId(), label: 'a suggestion' });
         outboxNote();
         return 'queued';
       }
@@ -20793,9 +20633,9 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      recorded (no user_id) fall back to an exact email match.
      Anything else is not theirs and is never rendered here. */
   function isOwnSuggestion(s){
-    if(!authUser || !s) return false;
-    if(s.user_id) return !!authUser.id && s.user_id === authUser.id;
-    return !!s.user_email && !!authUser.email && String(s.user_email).toLowerCase() === String(authUser.email).toLowerCase();
+    if(!s) return false;
+    if(s.user_id) return s.user_id === actorId();
+    return !!s.user_email && !!authUser && !!authUser.email && String(s.user_email).toLowerCase() === String(authUser.email).toLowerCase();
   }
   /* ----- Admin follow-up on suggestions: acted upon + replies -----
      Shared by the Admin Suggestions view and the submitter's own
@@ -20878,12 +20718,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   function renderMySuggestions(){
     var box = document.getElementById('mySuggestions');
     if(!box) return;
-    if(!authUser){
-      adminMsg(box, 'Sign in to see your suggestions.');
-      return;
-    }
     adminLoading(box);
-    sb('user_suggestions?select=*&user_id=eq.' + encodeURIComponent(authUser.id) + '&order=created_at.desc&limit=100', { token: sbAuthToken() }).then(function(list){
+    sb('user_suggestions?select=*&user_id=eq.' + encodeURIComponent(actorId()) + '&order=created_at.desc&limit=100', { token: sbAuthToken() }).then(function(list){
       suggestionsReady = true;
       /* Filtered again on this screen: only rows that are
          provably the signed-in user's own are ever rendered,
@@ -20953,8 +20789,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      suggestion id AND the signed-in user's own user_id, so the
      update can only ever land on their own suggestion */
   function startEditMySuggestion(item, s, tx, actions){
-    if(!authUser){ showSignInPrompt('edit your suggestion'); return; }
-    if(isCurrentUserBanned()){ enforceBanIfNeeded(); return; }
     if(item.querySelector('.my-sug-edit')) return;
     tx.hidden = true;
     actions.hidden = true;
@@ -20978,8 +20812,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     saveBtn.className = 'btn-save-small';
     saveBtn.textContent = 'Save changes';
     saveBtn.addEventListener('click', function(){
-      if(!authUser){ showSignInPrompt('edit your suggestion'); return; }
-      if(isCurrentUserBanned()){ enforceBanIfNeeded(); return; }
       var newText = ta.value.trim();
       if(!newText){
         errEl.textContent = 'Write your comment or suggestion first \u2014 or Delete it instead.';
@@ -20989,7 +20821,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       }
       errEl.hidden = true;
       saveBtn.disabled = true;
-      sb('user_suggestions?id=eq.' + encodeURIComponent(s.id) + '&user_id=eq.' + encodeURIComponent(authUser.id), { method: 'PATCH', prefer: 'return=minimal', token: sbAuthToken(), body: { suggestion: newText } }).then(function(){
+      sb('user_suggestions?id=eq.' + encodeURIComponent(s.id) + '&user_id=eq.' + encodeURIComponent(actorId()), { method: 'PATCH', prefer: 'return=minimal', token: sbAuthToken(), body: { suggestion: newText } }).then(function(){
         syncToast('Your suggestion was updated.', false);
         renderMySuggestions();
       }, function(err){
@@ -21015,8 +20847,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      deletes. The DELETE is scoped by the suggestion id AND the
      signed-in user's own user_id, exactly like the edit above */
   function startDeleteMySuggestion(s, actions){
-    if(!authUser){ showSignInPrompt('delete your suggestion'); return; }
-    if(isCurrentUserBanned()){ enforceBanIfNeeded(); return; }
     actions.innerHTML = '';
     var q = document.createElement('span');
     q.className = 'my-sug-confirm';
@@ -21027,10 +20857,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     yesBtn.className = 'btn-ban-small';
     yesBtn.textContent = 'Delete';
     yesBtn.addEventListener('click', function(){
-      if(!authUser){ showSignInPrompt('delete your suggestion'); return; }
-      if(isCurrentUserBanned()){ enforceBanIfNeeded(); return; }
       yesBtn.disabled = true;
-      sb('user_suggestions?id=eq.' + encodeURIComponent(s.id) + '&user_id=eq.' + encodeURIComponent(authUser.id), { method: 'DELETE', prefer: 'return=minimal', token: sbAuthToken() }).then(function(){
+      sb('user_suggestions?id=eq.' + encodeURIComponent(s.id) + '&user_id=eq.' + encodeURIComponent(actorId()), { method: 'DELETE', prefer: 'return=minimal', token: sbAuthToken() }).then(function(){
         syncToast('Your suggestion was deleted.', false);
         renderMySuggestions();
       }, function(err){
@@ -22483,13 +22311,9 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      while any dialog is open so an edit in progress is never
      overwritten mid-type */
   setInterval(function(){
-    /* The blocklist is re-checked on every tick, even while a
-       dialog is open, so a user banned while already signed in
-       is signed out with the blocked message within one tick,
-       not only after they close whatever they had open */
-    if(authUser) loadBanned();
-    if(authUser) loadEmployees();
-    if(authUser) loadEmployeeAliases();
+    /* .175: no gate or blocklist rides the tick any more —
+       the only periodic Admin-side refresh left is the
+       access-request count for the signed-in owner */
     if(authUser) refreshAppealBadge();
     loadRomanceTagsAccess();
     if(!editorOverlay.hidden || !storeOverlay.hidden || !settingsOverlay.hidden || !welcomeOverlay.hidden || !knowledgeOverlay.hidden || !sampleOverlay.hidden || !cheatOverlay.hidden || !supportOverlay.hidden || !scannerOverlay.hidden || !scanLinkOverlay.hidden || !signinOverlay.hidden || !adminOverlay.hidden || (suggestOverlay && !suggestOverlay.hidden)) return;
