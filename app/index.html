@@ -1966,6 +1966,13 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   .banned-panel p{line-height:1.55;margin:0 0 6px}
   #signinOverlay,#bannedOverlay{z-index:96}
   .alias-input{width:100%;box-sizing:border-box;padding:10px 12px;font-size:15px;border:1.5px solid rgba(140,140,160,.5);border-radius:10px;background:transparent;color:inherit;margin:0 0 8px}
+  /* .178: the Admin Impacts manager form and the Documents
+     impacts list */
+  .impact-input{width:100%;box-sizing:border-box;padding:10px 12px;font-size:15px;border:1.5px solid rgba(140,140,160,.5);border-radius:10px;background:transparent;color:inherit;margin:0 0 8px}
+  .impact-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .impact-dates label{font-size:13px;font-weight:600}
+  .impact-status{margin:8px 0 0;font-size:14px}
+  #docsImpactsList{display:grid;gap:10px}
   /* Suggestions box: the form a signed-in user fills in from
      Settings → Suggestions, and the entries an appointed admin
      reads in the Admin area. The form panel follows the sign-in
@@ -5659,7 +5666,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.177</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.178</span></p>
     <!-- .116: app-only "Check for updates" button beside
          the version line (the Lock rotation row pattern):
          gvEnsureUpdateCheck shows it only when the app's
@@ -5677,8 +5684,12 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <button type="button" class="settings-action loved-head" id="lovedWinesBtn" aria-expanded="false" aria-controls="lovedWinesList"><span>Loved wines<span class="sa-sub">Every wine someone has loved, most loved first — tap one to open it</span></span></button>
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
+        <div id="docsImpactsWrap" hidden>
+          <p class="settings-group-head">Impacts</p>
+          <div id="docsImpactsList"></div>
+        </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.177</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.178</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -6859,7 +6870,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.177</span>
+      <span class="manual-pill accent">Version 2026.11.04.178</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -7134,9 +7145,10 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <ul>
           <li><strong>What&rsquo;s on sample today?</strong> — at the very top of the tab: what&rsquo;s pouring today from the sampling schedule for this store&rsquo;s type and build.</li>
           <li><strong>Loved wines</strong> — your loved wines, most loved first (§6).</li>
+          <li><strong>Impacts</strong> — the current impact documents (PDFs the owner uploads in the Admin area, §13). An impact is listed only while its period includes today; tap it to open the PDF. When no impact is current, the Impacts group doesn&rsquo;t appear at all.</li>
           <li><strong>This manual</strong> — the web version you&rsquo;re reading now, plus the <strong>Manual.pdf</strong> for printing. Same content, same version number as the app.</li>
         </ul>
-        <p>The tab runs in a settled order: <strong>What&rsquo;s on sample today?</strong> first, then <strong>Romance tags</strong>, then <strong>Loved wines</strong>, then the <strong>Inventory and Ordering</strong> group (Backstock list and Order recommendations together, &sect;18), and finally this manual. <strong>Romance tags</strong> are not available at the moment: the entry is hidden for now, and the tags themselves are kept, so the entry can be switched back on. The impact documents and cheat sheets are no longer in the app (removed in Version 2026.11.04.171).</p>
+        <p>The tab runs in a settled order: <strong>What&rsquo;s on sample today?</strong> first, then <strong>Romance tags</strong>, then <strong>Loved wines</strong>, then <strong>Impacts</strong> (while an impact is current), then the <strong>Inventory and Ordering</strong> group (Backstock list and Order recommendations together, &sect;18), and finally this manual. <strong>Romance tags</strong> are not available at the moment: the entry is hidden for now, and the tags themselves are kept, so the entry can be switched back on. The cheat sheets are no longer in the app (removed in Version 2026.11.04.171). Impact documents were removed in the same version and returned in Version 2026.11.04.178 as uploads the owner manages in the Admin area — a finished period&rsquo;s impacts leave Documents on their own when their period ends.</p>
         <div class="manual-callout tip"><strong>Which manual should you open?</strong>On your phone, the web manual — text fits your screen and search works. The PDF is for the printer: fixed pages, made for paper.</div>
       </div>
     </details>
@@ -7246,6 +7258,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <li><span class="manual-ui">Clear history</span>, at the bottom of that view, deletes <strong>every</strong> Change history entry for everyone. It always asks first — tap <span class="manual-ui">Clear history</span>, then confirm with <span class="manual-ui">Yes, clear history</span> (or <span class="manual-ui">Cancel</span> to back out); nothing is deleted on the first tap. After clearing, a confirmation message shows and the view is empty; changes made afterwards are recorded as usual. Clearing can&rsquo;t be undone.</li>
           <li>History is <strong>Admin-only</strong> — it isn&rsquo;t shown to regular users.</li>
           <li>Admin also carries the action log for admin actions, the suggestions queue (Section 12) for marking suggestions acted upon and replying, and the messages sent from Settings &rarr; Support &rarr; App Contact: the App Contact Messages button opens them in their own view (from Version 2026.11.04.152; they were listed in the panel itself in Version 2026.11.04.151), newest first, each with the sender&rsquo;s name, the email to reply to, their store and when it was sent. Each message there can be replied to &mdash; Reply starts from a standard template, a &ldquo;Response from Grapevine&rdquo; heading with the reply signed &ldquo;Michael, Grapevine&rdquo;, and opens in your email app addressed to the sender &mdash; or deleted, which asks for a confirming second tap first.</li>
+          <li><strong>Impacts</strong> (from Version 2026.11.04.178): the Admin area&rsquo;s <span class="manual-ui">Impacts</span> section is where the owner uploads the impact PDFs that Documents shows. Pick the PDF file, give it a title (leave the title blank and the file name is used) and set the period it covers — a start date and an end date. The upload shows its progress and its result on the spot. Every uploaded impact is listed in the section with its title, its period and its file name; <span class="manual-ui">Delete</span> takes two taps and removes the entry and the stored file together. Documents lists an impact only while its period includes today, so a finished period&rsquo;s impacts leave Documents on their own at rollover — they stay in the Admin list until they are deleted.</li>
         </ul>
       </div>
     </details>
@@ -7446,7 +7459,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.177</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.178</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -7926,6 +7939,19 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       <div id="adminTagsAccess"><p class="hist-empty">Loading&hellip;</p></div>
       <p class="theme-note">Owner only. While Romance tags are off, the Romance tags entry is hidden in Documents for everyone, the owner included. The tags themselves are not deleted &mdash; turning this back on restores the entry exactly as it was, with no app update.</p>
     </div>
+    <h3 class="be-head">Impacts</h3>
+    <div id="adminImpacts"><p class="hist-empty">Loading&hellip;</p></div>
+    <input type="file" class="impact-input" id="impactFile" accept="application/pdf,.pdf">
+    <input type="text" class="impact-input" id="impactTitle" placeholder="Title (defaults to the file name)" autocomplete="off">
+    <div class="impact-dates">
+      <label>Period starts<input type="date" class="impact-input" id="impactStart"></label>
+      <label>Period ends<input type="date" class="impact-input" id="impactEnd"></label>
+    </div>
+    <div class="editor-actions" style="justify-content:flex-start">
+      <button type="button" class="btn-save" id="impactUploadBtn">Upload impact PDF</button>
+    </div>
+    <p class="impact-status" id="impactUploadStatus" role="status"></p>
+    <p class="theme-note">Impact PDFs are kept in the shared list. Documents shows each impact only while its period includes today &mdash; when the period ends it leaves Documents on its own. Deleting an impact here removes its file as well.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="adminDone">Close</button>
     </div>
@@ -20361,6 +20387,186 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   var aliasAddBtnEl = document.getElementById('aliasAddBtn');
   if(aliasAddBtnEl) aliasAddBtnEl.addEventListener('click', addEmployeeAlias);
   loadRomanceTagsAccess();
+  /* ================= Impacts (.178) =================
+     Impact PDFs are back, as an owner-managed feature: the
+     Admin area uploads them (PDF file + title + the period the
+     impact covers) to the shared list — the rows in the impacts
+     table, the files in the public impacts storage bucket — and
+     Documents lists the ones whose period includes today
+     (America/Toronto) for everyone. Expiry is the date window
+     itself: when a period ends, its impacts leave Documents on
+     their own, as the old built-in impacts behaved. Nothing
+     here restores the PDFs removed in .171 or the old cheat
+     sheet — this is new uploads only. Until the impacts table
+     and bucket exist in the shared list, every load simply
+     reads as "no impacts". */
+  function gvTodayToronto(){
+    try{
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    }catch(e){
+      var d = new Date();
+      return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    }
+  }
+  function impactsCurrent(rows, today){
+    return (rows || []).filter(function(r){
+      return !!(r && r.period_start && r.period_end && r.period_start <= today && today <= r.period_end);
+    }).slice().sort(function(a, b){
+      if(a.period_start !== b.period_start) return a.period_start < b.period_start ? 1 : -1;
+      return String(a.title || '') < String(b.title || '') ? -1 : 1;
+    });
+  }
+  function impactPublicUrl(path){
+    return SB_URL + '/storage/v1/object/public/impacts/' + String(path || '').split('/').map(encodeURIComponent).join('/');
+  }
+  function impactDateLabel(iso){
+    var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var p = String(iso || '').split('-');
+    if(p.length !== 3) return String(iso || '');
+    var m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    if(!m || m < 1 || m > 12 || !d) return String(iso || '');
+    return M[m - 1] + ' ' + d + ', ' + p[0];
+  }
+  function impactPeriodLabel(start, end){
+    return impactDateLabel(start) + ' \u2013 ' + impactDateLabel(end);
+  }
+  function sbStorageReq(path, opts){
+    opts = opts || {};
+    var headers = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + (sbAuthToken() || SB_KEY) };
+    if(opts.contentType) headers['Content-Type'] = opts.contentType;
+    if(opts.upsert) headers['x-upsert'] = 'true';
+    return fetch(SB_URL + '/storage/v1/' + path, {
+      method: opts.method || 'GET', headers: headers, body: opts.body
+    }).then(function(r){
+      if(!r.ok) return r.text().then(function(t){ throw new Error('Storage ' + r.status + ': ' + t.slice(0, 200)); });
+      if(r.status === 204) return null;
+      return r.json().catch(function(){ return null; });
+    }, function(fetchErr){
+      throw networkError(fetchErr && fetchErr.message ? fetchErr.message : 'fetch failed');
+    });
+  }
+  function loadImpactsList(){
+    return sb('impacts?select=id,title,file_name,storage_path,period_start,period_end,uploaded_at&order=period_start.desc,uploaded_at.desc', { token: sbAuthToken() }).then(function(rows){
+      return Array.isArray(rows) ? rows : [];
+    });
+  }
+  /* Documents: only the impacts whose period includes today;
+     when none is current the whole group stays hidden — no
+     empty section, no error */
+  function loadDocsImpacts(){
+    var wrap = document.getElementById('docsImpactsWrap');
+    if(!wrap) return;
+    sb('impacts?select=id,title,file_name,storage_path,period_start,period_end&order=period_start.desc').then(function(rows){
+      renderDocsImpacts(Array.isArray(rows) ? rows : []);
+    }, function(){ renderDocsImpacts([]); });
+  }
+  function renderDocsImpacts(rows){
+    var wrap = document.getElementById('docsImpactsWrap');
+    var list = document.getElementById('docsImpactsList');
+    if(!wrap || !list) return;
+    var cur = impactsCurrent(rows, gvTodayToronto());
+    list.innerHTML = '';
+    if(!cur.length){ wrap.hidden = true; return; }
+    cur.forEach(function(r){
+      var a = document.createElement('a');
+      a.className = 'settings-action';
+      a.href = impactPublicUrl(r.storage_path);
+      a.target = '_blank'; a.rel = 'noopener';
+      var span = document.createElement('span');
+      span.textContent = r.title || r.file_name || 'Impact';
+      var sub = document.createElement('span'); sub.className = 'sa-sub';
+      sub.textContent = impactPeriodLabel(r.period_start, r.period_end) + ' \u00b7 PDF \u2014 tap to open';
+      span.appendChild(sub); a.appendChild(span); list.appendChild(a);
+    });
+    wrap.hidden = false;
+  }
+  /* Admin: the manager list, the upload and the delete */
+  function renderAdminImpacts(){
+    var box = document.getElementById('adminImpacts');
+    if(!box) return;
+    adminLoading(box);
+    loadImpactsList().then(function(rows){
+      box.innerHTML = '';
+      if(!rows.length){ adminMsg(box, 'No impacts uploaded yet.'); return; }
+      rows.forEach(function(r){ box.appendChild(adminImpactRow(r)); });
+    }, function(err){
+      if(window.console) console.warn(err);
+      adminMsg(box, 'Impacts could not be loaded. If this keeps happening, the impacts list may not be set up in the shared database yet.');
+    });
+  }
+  function adminImpactRow(r){
+    var row = document.createElement('div'); row.className = 'be-user';
+    var left = document.createElement('div');
+    var nm = document.createElement('span'); nm.className = 'be-name'; nm.textContent = r.title || r.file_name || 'Impact';
+    var sub = document.createElement('div'); sub.className = 'theme-note';
+    sub.textContent = impactPeriodLabel(r.period_start, r.period_end) + (r.file_name ? ' \u00b7 ' + r.file_name : '');
+    left.appendChild(nm); left.appendChild(sub); row.appendChild(left);
+    var del = document.createElement('button'); del.type = 'button'; del.className = 'btn-ghost'; del.textContent = 'Delete';
+    del.addEventListener('click', function(){
+      if(del.dataset.armed){ deleteImpact(r, del); }
+      else { del.dataset.armed = '1'; del.textContent = 'Tap again to delete'; setTimeout(function(){ del.dataset.armed = ''; del.textContent = 'Delete'; }, 3000); }
+    });
+    row.appendChild(del);
+    return row;
+  }
+  function impactFilePath(name){
+    var base = String(name || 'impact.pdf').replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '');
+    if(!base) base = 'impact.pdf';
+    return Date.now().toString(36) + '-' + base;
+  }
+  function uploadImpact(){
+    var st = document.getElementById('impactUploadStatus');
+    var fEl = document.getElementById('impactFile');
+    var tEl = document.getElementById('impactTitle');
+    var sEl = document.getElementById('impactStart');
+    var eEl = document.getElementById('impactEnd');
+    var btn = document.getElementById('impactUploadBtn');
+    function say(msg){ if(st) st.textContent = msg; }
+    var file = fEl && fEl.files && fEl.files[0];
+    if(!file){ say('Choose a PDF file first.'); return; }
+    if(!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf'){ say('That file is not a PDF \u2014 impacts are PDF files.'); return; }
+    var start = sEl ? sEl.value : '', end = eEl ? eEl.value : '';
+    if(!start || !end){ say('Set the period start and end dates first.'); return; }
+    if(end < start){ say('The period ends before it starts \u2014 fix the dates and try again.'); return; }
+    var title = (tEl && tEl.value.trim()) || file.name.replace(/\.pdf$/i, '');
+    var path = impactFilePath(file.name);
+    if(btn) btn.disabled = true;
+    say('Uploading ' + file.name + '\u2026');
+    sbStorageReq('object/impacts/' + encodeURIComponent(path), { method: 'POST', contentType: 'application/pdf', body: file }).then(function(){
+      return sb('impacts', { method: 'POST', prefer: 'return=representation', token: sbAuthToken(), body: { title: title, file_name: file.name, storage_path: path, period_start: start, period_end: end } });
+    }).then(function(){
+      say('Uploaded \u2014 \u201c' + title + '\u201d is saved, and shows in Documents while its period includes today.');
+      if(fEl) fEl.value = ''; if(tEl) tEl.value = '';
+      renderAdminImpacts(); loadDocsImpacts();
+    }, function(err){
+      if(window.console) console.warn(err);
+      /* A half-finished upload leaves nothing behind: if the
+         file went up but the row did not (or the other way
+         round), try to remove the stored file again */
+      sbStorageReq('object/impacts/' + encodeURIComponent(path), { method: 'DELETE' }).catch(function(){});
+      say('Upload failed \u2014 nothing was saved. Check your connection and try again.');
+    }).then(function(){ if(btn) btn.disabled = false; });
+  }
+  function deleteImpact(r, btn){
+    if(btn) btn.disabled = true;
+    sb('impacts?id=eq.' + encodeURIComponent(r.id), { method: 'DELETE', prefer: 'return=minimal', token: sbAuthToken() }).then(function(){
+      return sbStorageReq('object/impacts/' + encodeURIComponent(r.storage_path), { method: 'DELETE' }).catch(function(err){ if(window.console) console.warn(err); });
+    }).then(function(){
+      syncToast('Impact deleted \u2014 \u201c' + (r.title || 'impact') + '\u201d and its file are gone.');
+      renderAdminImpacts(); loadDocsImpacts();
+    }, function(err){
+      if(window.console) console.warn(err);
+      syncToast('Couldn\u2019t delete that impact \u2014 check your connection and try again.', true);
+      renderAdminImpacts();
+    });
+  }
+  var impactUploadBtn = document.getElementById('impactUploadBtn');
+  if(impactUploadBtn) impactUploadBtn.addEventListener('click', uploadImpact);
+  var docsTabBtn = document.getElementById('settingsTab-documents');
+  if(docsTabBtn) docsTabBtn.addEventListener('click', loadDocsImpacts);
+  loadDocsImpacts();
+  /* =============== /Impacts (.178) =============== */
+
   function openAdmin(){
     /* Checked again at the door (.175): the owner's Google
        account only — no owner sign-in, no entry, and none of
@@ -20379,6 +20585,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     renderAdminAliases();
     renderAdminRecsAccess();
     renderAdminTagsAccess();
+    renderAdminImpacts();
     /* Signed-in users are NOT rendered here any more: they open
        in their own dedicated view from the button in this panel
        (see openSignedInUsers), so opening Admin never fetches
