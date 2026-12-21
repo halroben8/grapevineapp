@@ -5670,7 +5670,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.180</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.181</span></p>
     <!-- .116: app-only "Check for updates" button beside
          the version line (the Lock rotation row pattern):
          gvEnsureUpdateCheck shows it only when the app's
@@ -5693,7 +5693,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div id="docsImpactsList"></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.180</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.181</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -6876,7 +6876,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.180</span>
+      <span class="manual-pill accent">Version 2026.11.04.181</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -7454,7 +7454,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.180</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.181</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -18332,6 +18332,30 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      the top of this script (beside likeCounts), because
      ensureCommentsEntry / syncCommentBadge already read them
      in the init pass — see the note there. */
+  /* Shared list helpers, restored in .181: .179 removed their
+     definitions along with the Admin lists they sat beside,
+     while the comment thread, change history, impacts,
+     suggestions and contact-message views still call them -
+     renderComments() died on adminLoading() before its fetch,
+     so badges showed counts but threads opened empty. */
+  function fmtAdminTime(iso){
+    var d = iso ? new Date(iso) : null;
+    return (d && !isNaN(d.getTime())) ? d.toLocaleString([], { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+  }
+  function adminLoading(box){
+    box.innerHTML = '';
+    var p = document.createElement('p');
+    p.className = 'hist-empty';
+    p.textContent = 'Loading…';
+    box.appendChild(p);
+  }
+  function adminMsg(box, text){
+    box.innerHTML = '';
+    var p = document.createElement('p');
+    p.className = 'hist-empty';
+    p.textContent = text;
+    box.appendChild(p);
+  }
   function detailElOf(row){
     var d = details[row.getAttribute('data-idx')];
     return d ? d.querySelector('.detail') : null;
@@ -18504,8 +18528,17 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      30-second tick; deliberately NOT called from apply(),
      applySort() or writeRow(), so searching, filtering and
      rendering never wait on it. */
+  /* A stale Admin sign-in token makes the shared list answer
+     401 (expired JWT) even though comment reading is open to
+     everyone - the publishable key reads the same rows. The two
+     comment reads retry ONCE without the token on a 401, so an
+     expired session can never leave a badge showing a count
+     whose thread will not open (.181). */
+  function isAuthError(err){
+    return !!err && /Supabase 401/.test(String((err && err.message) || err));
+  }
   function loadCommentCounts(){
-    return sb('product_comments?select=product_id', { token: sbAuthToken() }).then(function(list){
+    return sb('product_comments?select=product_id', { token: sbAuthToken() }).then(null, function(err){ if(isAuthError(err)) return sb('product_comments?select=product_id', {}); throw err; }).then(function(list){
       commentsCountsReady = true;
       var fresh = {};
       (list || []).forEach(function(c){
@@ -18537,7 +18570,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       return;
     }
     adminLoading(els.list);
-    sb('product_comments?select=*&product_id=eq.' + encodeURIComponent(pid) + '&order=created_at.desc&limit=200', { token: sbAuthToken() }).then(function(list){
+    sb('product_comments?select=*&product_id=eq.' + encodeURIComponent(pid) + '&order=created_at.desc&limit=200', { token: sbAuthToken() }).then(null, function(err){ if(isAuthError(err)) return sb('product_comments?select=*&product_id=eq.' + encodeURIComponent(pid) + '&order=created_at.desc&limit=200', {}); throw err; }).then(function(list){
       commentsReady = true;
       els.list.innerHTML = '';
       if(!list || !list.length){
