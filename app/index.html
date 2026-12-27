@@ -5670,7 +5670,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.181</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.182</span></p>
     <!-- .116: app-only "Check for updates" button beside
          the version line (the Lock rotation row pattern):
          gvEnsureUpdateCheck shows it only when the app's
@@ -5693,7 +5693,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div id="docsImpactsList"></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.181</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.182</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -6876,7 +6876,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.181</span>
+      <span class="manual-pill accent">Version 2026.11.04.182</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -6936,7 +6936,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       <summary><span class="manual-sec-num">2</span><span class="manual-sec-title"><strong>Finding a wine</strong><small>Search, filters, brands and price</small></span><span class="manual-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
       <div class="manual-sec-body">
         <h3>Search</h3>
-        <p>Type in the <span class="manual-ui">Search</span> box — it matches <strong>brand, product name or varietal</strong> — and from Version 2026.11.04.106 also the wine&rsquo;s <strong>JDE number</strong> (its product ID): type the number and that wine comes straight up. The order sheet&rsquo;s brand abbreviations work too: type <span class="manual-ui">JT</span> for Jackson-Triggs, <span class="manual-ui">SMC</span> for Sawmill Creek, <span class="manual-ui">INN</span> for Inniskillin or <span class="manual-ui">VI</span> for Vintage Ink instead of the full name. The line underneath tells you where you stand, e.g. <em>Showing 226 of 226 products · Store 358</em>. Clear the search to bring the full list back.</p>
+        <p>Type in the <span class="manual-ui">Search</span> box — it matches <strong>brand, product name or varietal</strong> — and from Version 2026.11.04.106 also the wine&rsquo;s <strong>JDE number</strong> (its product ID): type the number and that wine comes straight up. From Version 2026.11.04.182 you can type several words at once: every word has to match, the order does not matter, and you can add a size to narrow it down — type <span class="manual-ui">sola 1.5</span> and the SOLA-NERO 1.5L bottles come up, or add <span class="manual-ui">750</span> for the 750mL size. The order sheet&rsquo;s brand abbreviations work too, anywhere in the search: type <span class="manual-ui">JT</span> for Jackson-Triggs, <span class="manual-ui">SMC</span> for Sawmill Creek, <span class="manual-ui">INN</span> for Inniskillin or <span class="manual-ui">VI</span> for Vintage Ink instead of the full name. The line underneath tells you where you stand, e.g. <em>Showing 226 of 226 products · Store 358</em>. Clear the search to bring the full list back.</p>
         <h3>Filters</h3>
         <p>Tap <span class="manual-ui purple">Filters ▾</span> to open the filter panel:</p>
         <ul>
@@ -7454,7 +7454,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.181</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.182</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -8544,22 +8544,83 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      pressing Reset filters all change the Search box text, so
      apply() drops the scan filter and normal searching / the full
      list resumes — exactly how clearing a normal search works. */
+  /* .182 multi-parameter search helpers. The typed query is
+     split into words (tokens) and EVERY token must match the
+     row, in any order. A token that names a bottle size is
+     matched against the row's own Size cell, never against
+     digits that merely appear in a name or a note: both sides
+     are reduced to millilitres and must come out equal, so
+     1.5 matches the 1.5L size but not 11.5, a price or a year,
+     and 4 matches 4L but not 473mL. A number only counts as a
+     size token when that size exists somewhere in the
+     catalogue (apply() checks) - anything else, a JDE number
+     or the 1927 in Growers 1927, stays an ordinary word token
+     and is matched as text exactly as before. */
+  function sizeTokenMl(tok){
+    var m = /^(\d+(?:\.\d+)?)(ml|l)?$/.exec(tok);
+    if(!m) return null;
+    var v = parseFloat(m[1]);
+    if(isNaN(v)) return null;
+    if(m[2] === 'ml') return Math.round(v);
+    if(m[2] === 'l') return Math.round(v * 1000);
+    if(m[1].indexOf('.') !== -1) return Math.round(v * 1000);
+    return v < 10 ? Math.round(v * 1000) : Math.round(v);
+  }
+  function rowSizeMl(row){
+    /* The row's own sizes in millilitres, from its Size cell:
+       normally one value; a multipack (3 x 50mL) gives both
+       the bottle size and the total. */
+    var txt = foldAccents(cellText(row, 'Size') || '');
+    var out = {};
+    var mm = /(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s*(ml|l)/.exec(txt);
+    if(mm){
+      var per = sizeTokenMl(mm[2] + mm[3]);
+      if(per){ out[per] = true; var tot = per * parseFloat(mm[1]); if(tot) out[tot] = true; }
+      return out;
+    }
+    var one = /(\d+(?:\.\d+)?)\s*(ml|l)/.exec(txt);
+    if(one){ var v = sizeTokenMl(one[1] + one[2]); if(v) out[v] = true; }
+    return out;
+  }
   var scanOnlyIdx = null;
   var scanOnlyQuery = '';
   function apply(){
     var query = foldAccents(q.value.trim());
-    /* Search expansions: a leading brand abbreviation (JT, SMC,
-       INN, VI — the order sheet's short forms) also tries its full
-       brand name, and rows are matched against their JDE number
-       (product ID) as well as their search text. */
-    var queryAlts = [query];
-    if(query){
-      var abbr = { jt: 'jackson-triggs', smc: 'sawmill creek', inn: 'inniskillin', vi: 'vintage ink' };
-      var qFirst = query.split(/\s+/)[0];
-      if(abbr[qFirst]){
-        var qRest = query.slice(qFirst.length).trim();
-        queryAlts.push(abbr[qFirst] + (qRest ? ' ' + qRest : ''));
+    /* Search (.182): the query is split into tokens and every
+       token must match the row, in any order. A brand
+       abbreviation token (JT, SMC, INN, VI - the order sheet's
+       short forms) matches its full brand as well, anywhere in
+       the query; a size token matches the row's own Size (see
+       the helpers above); every other token substring-matches
+       the row's search text and its JDE number (product ID),
+       exactly as the old single-phrase search matched them. */
+    var queryTokens = query ? query.split(/\s+/) : [];
+    var abbr = { jt: 'jackson-triggs', smc: 'sawmill creek', inn: 'inniskillin', vi: 'vintage ink' };
+    var tokenTests = [];
+    var sizeMap = null;
+    if(queryTokens.length){
+      var hasSizeCand = false;
+      queryTokens.forEach(function(tok){ if(sizeTokenMl(tok) !== null) hasSizeCand = true; });
+      var catSizes = null;
+      if(hasSizeCand){
+        /* One pass over the rows: each row's own size set, and
+           the set of sizes the catalogue actually carries. A
+           number token becomes a size token only when its size
+           is one of those; the per-row sets are kept for the
+           matching below. */
+        catSizes = {}; sizeMap = {};
+        rows.forEach(function(row){
+          var s = rowSizeMl(row);
+          sizeMap[row.getAttribute('data-idx')] = s;
+          for(var k in s) catSizes[k] = true;
+        });
       }
+      tokenTests = queryTokens.map(function(tok){
+        var ml = sizeTokenMl(tok);
+        if(ml !== null && catSizes && catSizes[ml]) return { size: ml };
+        if(abbr[tok]) return { any: [tok, abbr[tok]] };
+        return { any: [tok] };
+      });
     }
     if(scanOnlyIdx !== null && query !== scanOnlyQuery){
       scanOnlyIdx = null;
@@ -8575,8 +8636,18 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       } else {
         if(query){
           var hay = foldAccents(row.getAttribute('data-search')) + ' ' + (rowPidOf(row) || '');
-          var qok = false;
-          for(var qi = 0; qi < queryAlts.length; qi++){ if(hay.indexOf(queryAlts[qi]) !== -1){ qok = true; break; } }
+          var qok = true;
+          for(var ti = 0; ti < tokenTests.length; ti++){
+            var tt = tokenTests[ti];
+            if(tt.size !== undefined){
+              var rsm = sizeMap ? sizeMap[row.getAttribute('data-idx')] : null;
+              if(!rsm || !rsm[tt.size]){ qok = false; break; }
+            } else {
+              var thit = false;
+              for(var ai = 0; ai < tt.any.length; ai++){ if(hay.indexOf(tt.any[ai]) !== -1){ thit = true; break; } }
+              if(!thit){ qok = false; break; }
+            }
+          }
           if(!qok) ok = false;
         }
         if(b && row.getAttribute('data-brand') !== b) ok = false;
